@@ -4858,101 +4858,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 3044998097079488667, guid: 66f77a3adb51444858e33ab3a587f983, type: 3}
   m_PrefabInstance: {fileID: 315553403}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &321115553
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 321115554}
-  - component: {fileID: 321115556}
-  - component: {fileID: 321115555}
-  m_Layer: 0
-  m_Name: ISDK_HandGrabInteraction
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &321115554
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 321115553}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 915252246}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &321115555
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 321115553}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5a1bc992571301d4a9602ac95ef4c71a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _interactorFilters: []
-  _maxInteractors: -1
-  _maxSelectingInteractors: -1
-  _data: {fileID: 0}
-  _pointableElement: {fileID: 915252247}
-  _rigidbody: {fileID: 915252248}
-  _grabSource: {fileID: 0}
-  _useClosestPointAsGrabSource: 0
-  _releaseDistance: 0
-  _resetGrabOnGrabsUpdated: 1
---- !u!114 &321115556
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 321115553}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e9a7676b01585ce43908639a27765dfc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _interactorFilters: []
-  _maxInteractors: -1
-  _maxSelectingInteractors: -1
-  _data: {fileID: 0}
-  _pointableElement: {fileID: 915252247}
-  _rigidbody: {fileID: 915252248}
-  _resetGrabOnGrabsUpdated: 1
-  _scoringModifier:
-    _positionRotationWeight: 0.5
-  _slippiness: 0
-  _supportedGrabTypes: 3
-  _pinchGrabRules:
-    _thumbRequirement: 0
-    _indexRequirement: 1
-    _middleRequirement: 1
-    _ringRequirement: 0
-    _pinkyRequirement: 0
-    _unselectMode: 1
-  _palmGrabRules:
-    _thumbRequirement: 1
-    _indexRequirement: 0
-    _middleRequirement: 2
-    _ringRequirement: 2
-    _pinkyRequirement: 1
-    _unselectMode: 0
-  _movementProvider: {fileID: 0}
-  _handAligment: 0
-  _handGrabPoses: []
 --- !u!1001 &328796955
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -14115,154 +14020,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 3044998097079488667, guid: 66f77a3adb51444858e33ab3a587f983, type: 3}
   m_PrefabInstance: {fileID: 902395619}
   m_PrefabAsset: {fileID: 0}
---- !u!1001 &915252244
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 5879494852528810892, guid: f98107814f487418ab6041e60bcb9e98, type: 3}
-      propertyPath: m_Convex
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 7068488284357018747, guid: f98107814f487418ab6041e60bcb9e98, type: 3}
-      propertyPath: m_Name
-      value: Glass_Water
-      objectReference: {fileID: 0}
-    - target: {fileID: 7602617046213759944, guid: f98107814f487418ab6041e60bcb9e98, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: -0.549
-      objectReference: {fileID: 0}
-    - target: {fileID: 7602617046213759944, guid: f98107814f487418ab6041e60bcb9e98, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0.754
-      objectReference: {fileID: 0}
-    - target: {fileID: 7602617046213759944, guid: f98107814f487418ab6041e60bcb9e98, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 5.685
-      objectReference: {fileID: 0}
-    - target: {fileID: 7602617046213759944, guid: f98107814f487418ab6041e60bcb9e98, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 7602617046213759944, guid: f98107814f487418ab6041e60bcb9e98, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7602617046213759944, guid: f98107814f487418ab6041e60bcb9e98, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7602617046213759944, guid: f98107814f487418ab6041e60bcb9e98, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7602617046213759944, guid: f98107814f487418ab6041e60bcb9e98, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7602617046213759944, guid: f98107814f487418ab6041e60bcb9e98, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7602617046213759944, guid: f98107814f487418ab6041e60bcb9e98, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects:
-    - targetCorrespondingSourceObject: {fileID: 7602617046213759944, guid: f98107814f487418ab6041e60bcb9e98, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 321115554}
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 7068488284357018747, guid: f98107814f487418ab6041e60bcb9e98, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 915252248}
-    - targetCorrespondingSourceObject: {fileID: 7068488284357018747, guid: f98107814f487418ab6041e60bcb9e98, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 915252247}
-    - targetCorrespondingSourceObject: {fileID: 7068488284357018747, guid: f98107814f487418ab6041e60bcb9e98, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 915252249}
-  m_SourcePrefab: {fileID: 100100000, guid: f98107814f487418ab6041e60bcb9e98, type: 3}
---- !u!1 &915252245 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 7068488284357018747, guid: f98107814f487418ab6041e60bcb9e98, type: 3}
-  m_PrefabInstance: {fileID: 915252244}
-  m_PrefabAsset: {fileID: 0}
---- !u!4 &915252246 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 7602617046213759944, guid: f98107814f487418ab6041e60bcb9e98, type: 3}
-  m_PrefabInstance: {fileID: 915252244}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &915252247
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 915252245}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 43f86b14a27b52f4f9298c33015b5c26, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Oculus.Interaction::Oculus.Interaction.Grabbable
-  _transferOnSecondSelection: 0
-  _addNewPointsToFront: 0
-  _forwardElement: {fileID: 0}
-  _oneGrabTransformer: {fileID: 0}
-  _twoGrabTransformer: {fileID: 0}
-  _targetTransform: {fileID: 915252246}
-  _maxGrabPoints: -1
-  _rigidbody: {fileID: 915252248}
-  _kinematicWhileSelected: 1
-  _throwWhenUnselected: 1
-  _forceKinematicDisabled: 0
---- !u!54 &915252248
-Rigidbody:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 915252245}
-  serializedVersion: 5
-  m_Mass: 1
-  m_LinearDamping: 0
-  m_AngularDamping: 0.05
-  m_CenterOfMass: {x: 0, y: 0, z: 0}
-  m_InertiaTensor: {x: 1, y: 1, z: 1}
-  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ImplicitCom: 1
-  m_ImplicitTensor: 1
-  m_UseGravity: 0
-  m_IsKinematic: 1
-  m_Interpolate: 0
-  m_Constraints: 0
-  m_CollisionDetection: 0
---- !u!114 &915252249
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 915252245}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: aed5cf9b1b8b2d690a3911baed822bb6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ReHand.Exercises.GraspObject
-  _itemId: glass_water
-  _usePointLocal: {x: 0, y: 0.18, z: 0}
-  _returnDuration: 0.6
 --- !u!1001 &917213755
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -17738,11 +17495,13 @@ MonoBehaviour:
   OnExerciseCompleted:
     m_PersistentCalls:
       m_Calls: []
-  _glass: {fileID: 915252249}
+  _glass: {fileID: 5252451084548423175}
   _coaster: {fileID: 1173786421}
   _mouth: {fileID: 1168561071}
+  _water: {fileID: 5252451084548423176}
   _drinkHoldSeconds: 1
   _requireDrink: 1
+  _waterLeftAfterDrink: 0.55
   OnDrink:
     m_PersistentCalls:
       m_Calls: []
@@ -17782,6 +17541,7 @@ MonoBehaviour:
   _drinkClip: {fileID: 0}
   _exerciseCompleteClip: {fileID: 0}
   _volume: 0.8
+  _generateMissingSounds: 1
   _successBurstPrefab: {fileID: 0}
   _pointsPerSuccess: 10
 --- !u!82 &1168561073
@@ -19305,6 +19065,10 @@ PrefabInstance:
     - target: {fileID: 467001367214809898, guid: 608afaaf63b884e7c8fbb84301601c8d, type: 3}
       propertyPath: m_Name
       value: SM_LPI_Seat_Chair_01.004
+      objectReference: {fileID: 0}
+    - target: {fileID: 4940212422780105403, guid: 608afaaf63b884e7c8fbb84301601c8d, type: 3}
+      propertyPath: m_Enabled
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5644743713228338084, guid: 608afaaf63b884e7c8fbb84301601c8d, type: 3}
       propertyPath: m_LocalPosition.x
@@ -35833,6 +35597,79 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -7051092631147175096, guid: b48fb5e4f434eee09f1d5a0e8a98c117, type: 3}
+--- !u!1001 &5252451084548423174
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 1340998694430362862, guid: 0fcdfeb22a9c5aada8bf2a7630f316ae, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.549
+      objectReference: {fileID: 0}
+    - target: {fileID: 1340998694430362862, guid: 0fcdfeb22a9c5aada8bf2a7630f316ae, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.754
+      objectReference: {fileID: 0}
+    - target: {fileID: 1340998694430362862, guid: 0fcdfeb22a9c5aada8bf2a7630f316ae, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 5.685
+      objectReference: {fileID: 0}
+    - target: {fileID: 1340998694430362862, guid: 0fcdfeb22a9c5aada8bf2a7630f316ae, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1340998694430362862, guid: 0fcdfeb22a9c5aada8bf2a7630f316ae, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1340998694430362862, guid: 0fcdfeb22a9c5aada8bf2a7630f316ae, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1340998694430362862, guid: 0fcdfeb22a9c5aada8bf2a7630f316ae, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1340998694430362862, guid: 0fcdfeb22a9c5aada8bf2a7630f316ae, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1340998694430362862, guid: 0fcdfeb22a9c5aada8bf2a7630f316ae, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1340998694430362862, guid: 0fcdfeb22a9c5aada8bf2a7630f316ae, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8441185978066953065, guid: 0fcdfeb22a9c5aada8bf2a7630f316ae, type: 3}
+      propertyPath: m_Name
+      value: Glass_Water
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 0fcdfeb22a9c5aada8bf2a7630f316ae, type: 3}
+--- !u!114 &5252451084548423175 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5843019391408131675, guid: 0fcdfeb22a9c5aada8bf2a7630f316ae, type: 3}
+  m_PrefabInstance: {fileID: 5252451084548423174}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aed5cf9b1b8b2d690a3911baed822bb6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ReHand.Exercises.GraspObject
+--- !u!4 &5252451084548423176 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 4819492257477089664, guid: 0fcdfeb22a9c5aada8bf2a7630f316ae, type: 3}
+  m_PrefabInstance: {fileID: 5252451084548423174}
+  m_PrefabAsset: {fileID: 0}
 --- !u!23 &5659510426591318192
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -37169,6 +37006,6 @@ SceneRoots:
   - {fileID: 1823216000}
   - {fileID: 362386491}
   - {fileID: 4844372610377285682}
-  - {fileID: 915252244}
   - {fileID: 2083399129}
   - {fileID: 350015901}
+  - {fileID: 5252451084548423174}
