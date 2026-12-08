@@ -28,6 +28,10 @@ namespace ReHand.Core
         /// <summary>Exercise currently running (e.g. "grasp", "sort", "reach"); empty between exercises.</summary>
         public static string Exercise { get; private set; } = "";
 
+        /// <summary>What the therapist set up. Read from disk the first time it is needed.</summary>
+        public static SessionConfig Config => _config ??= SessionConfig.Load();
+        private static SessionConfig _config;
+
         /// <summary>Raised after any value changes.</summary>
         public static event Action Changed;
 
@@ -36,6 +40,13 @@ namespace ReHand.Core
             ParticipantId = string.IsNullOrWhiteSpace(participantId) ? "test" : participantId.Trim();
             TrainedArm = trainedArm;
             Changed?.Invoke();
+        }
+
+        /// <summary>Uses this config for the session, including its participant ID and trained arm.</summary>
+        public static void SetConfig(SessionConfig config)
+        {
+            _config = config ?? throw new ArgumentNullException(nameof(config));
+            SetParticipant(config.participantId, config.trainedArm);
         }
 
         public static void SetBlockMode(InputMode mode)
@@ -76,6 +87,7 @@ namespace ReHand.Core
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void ResetStatics()
         {
+            _config = null;
             ParticipantId = "test";
             TrainedArm = TrainedArm.Both;
             BlockMode = InputMode.None;

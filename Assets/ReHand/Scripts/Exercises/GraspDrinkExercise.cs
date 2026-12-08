@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -61,6 +62,14 @@ namespace ReHand.Exercises
                 Debug.LogError("[ReHand] GraspDrinkExercise: assign the glass (GraspObject) and the coaster (PlacementSpot).", this);
         }
 
+        /// <summary>Sets the scene objects from code. Call it while this GameObject is inactive.</summary>
+        public void SetSceneObjects(GraspObject glass, PlacementSpot coaster, MouthZone mouth)
+        {
+            _glass = glass;
+            _coaster = coaster;
+            _mouth = mouth;
+        }
+
         protected virtual void OnEnable()
         {
             if (_glass == null) return;
@@ -107,7 +116,7 @@ namespace ReHand.Exercises
                     if (_mouthTimer >= _drinkHoldSeconds)
                     {
                         _drunk = true;
-                        LogRepEvent("drink", details: $"t={RepetitionElapsed:F2}");
+                        LogRepEvent("drink", details: FormattableString.Invariant($"t={RepetitionElapsed:F2}"));
                         Feedback?.PlayDrink(_glass.UsePoint);
                         OnDrink.Invoke();
                     }
@@ -126,7 +135,7 @@ namespace ReHand.Exercises
         {
             if (!IsRepetitionActive) return;
             _grabCount++;
-            LogRepEvent("grab", details: $"n={_grabCount} t={RepetitionElapsed:F2}");
+            LogRepEvent("grab", details: FormattableString.Invariant($"n={_grabCount} t={RepetitionElapsed:F2}"));
             Feedback?.PlayGrab(_glass.transform.position);
         }
 
@@ -145,7 +154,7 @@ namespace ReHand.Exercises
             Vector3 basePos = _glass.transform.position;
             float distance = _coaster.DistanceTo(basePos);
             bool onCoaster = _coaster.CanSnap(basePos);
-            LogRepEvent("release", details: $"dist={distance:F3} on_coaster={onCoaster} drunk={_drunk} t={RepetitionElapsed:F2}");
+            LogRepEvent("release", details: FormattableString.Invariant($"dist={distance:F3} on_coaster={onCoaster} drunk={_drunk} t={RepetitionElapsed:F2}"));
 
             if (onCoaster && _drunk)
             {

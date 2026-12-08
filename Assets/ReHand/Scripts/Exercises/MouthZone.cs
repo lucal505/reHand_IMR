@@ -19,6 +19,9 @@ namespace ReHand.Exercises
 
         public float Radius { get => _radius; set => _radius = Mathf.Max(0.01f, value); }
 
+        /// <summary>Sets the head the mouth is measured from, instead of the OVRCameraRig's.</summary>
+        public void SetHead(Transform head) => _head = head;
+
         public Vector3 Position
         {
             get

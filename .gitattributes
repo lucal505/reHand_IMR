@@ -1,0 +1,8 @@
+* text=auto
+
+*.cs     eol=lf
+*.unity  eol=lf
+*.prefab eol=lf
+*.asset  eol=lf
+*.mat    eol=lf
+*.meta   eol=lf

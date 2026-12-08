@@ -83,7 +83,7 @@ namespace ReHand.Core
 
             SessionContext.SetStation(seat.StationId);
             DataLogger.Instance?.LogEvent("seat_aligned", item: seat.StationId,
-                details: $"seat=({target.position.x:F3};{target.position.y:F3};{target.position.z:F3}) yaw={target.rotation.eulerAngles.y:F1}");
+                details: FormattableString.Invariant($"seat=({target.position.x:F3};{target.position.y:F3};{target.position.z:F3}) yaw={target.rotation.eulerAngles.y:F1}"));
             Aligned?.Invoke(seat);
         }
 

@@ -56,6 +56,12 @@ namespace ReHand.Exercises
 
         public string ExerciseId => _exerciseId;
         public int Repetitions { get => _repetitions; set => _repetitions = Mathf.Max(1, value); }
+        /// <summary>A repetition not finished in this many seconds counts as missed. 0 = no timeout.</summary>
+        public float RepetitionTimeoutSeconds { get => _repetitionTimeoutSeconds; set => _repetitionTimeoutSeconds = Mathf.Max(0f, value); }
+        /// <summary>Seconds between two repetitions.</summary>
+        public float DelayBetweenRepetitions { get => _delayBetweenRepetitions; set => _delayBetweenRepetitions = Mathf.Max(0f, value); }
+        /// <summary>Start without being told to. Only has an effect before Start.</summary>
+        public bool AutoStart { get => _autoStart; set => _autoStart = value; }
         public bool IsRunning { get; private set; }
         public bool IsPaused { get; private set; }
         public bool IsRepetitionActive { get; private set; }
