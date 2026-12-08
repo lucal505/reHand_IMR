@@ -18,6 +18,8 @@ namespace ReHand.Core
         public double StartTime;
         /// <summary>Session time when it ended (success, miss or timeout).</summary>
         public double EndTime;
+        /// <summary>Seconds the repetition was paused. Left out of duration_s; StartTime and EndTime stay real times.</summary>
+        public double PausedSeconds;
         public bool Success;
         /// <summary>Final distance between effector/object and target, in metres (NaN if not applicable).</summary>
         public float FinalDistance;
@@ -175,7 +177,7 @@ namespace ReHand.Core
             AppendVector(r.TargetPosition).Append(',');
             AppendNumber(r.StartTime).Append(',');
             AppendNumber(r.EndTime).Append(',');
-            AppendNumber(r.EndTime - r.StartTime).Append(',');
+            AppendNumber(r.EndTime - r.StartTime - r.PausedSeconds).Append(',');
             _sb.Append(r.Success ? '1' : '0').Append(',');
             if (!float.IsNaN(r.FinalDistance)) AppendNumber(r.FinalDistance);
             _sb.Append(',');

@@ -21,16 +21,21 @@ namespace ReHand.Exercises
         [Tooltip("Found or created automatically if empty.")]
         [SerializeField] private MouthZone _mouth;
 
+        [Tooltip("Scaled on Y to show the water level; its pivot is at the bottom of the water. Optional.")]
+        [SerializeField] private Transform _water;
+
         [Header("Drinking")]
         [Tooltip("How long the glass rim must stay at the mouth to count as a sip.")]
         [SerializeField, Min(0.1f)] private float _drinkHoldSeconds = 1f;
         [Tooltip("If off, the repetition is only 'lift and put back on the coaster' (simpler variant).")]
         [SerializeField] private bool _requireDrink = true;
+        [Tooltip("Water left after the sip, as a share of a full glass.")]
+        [SerializeField, Range(0f, 1f)] private float _waterLeftAfterDrink = 0.55f;
 
         [Header("Events")]
-        [Tooltip("Raised when the sip is done (e.g. lower the water level).")]
+        [Tooltip("Raised when the sip is done.")]
         public UnityEvent OnDrink = new UnityEvent();
-        [Tooltip("Raised at the start of every repetition (e.g. refill the glass).")]
+        [Tooltip("Raised at the start of every repetition, when the glass is refilled.")]
         public UnityEvent OnRefill = new UnityEvent();
 
         /// <summary>0..1 progress of the current sip, for a fill indicator.</summary>
@@ -41,6 +46,7 @@ namespace ReHand.Exercises
         private float _mouthTimer;
         private int _grabCount;
         private int _dropCount;
+        private Vector3 _waterFullScale = Vector3.one;
 
         protected override string CurrentItem => _glass != null ? _glass.ItemId : "glass";
         protected override Vector3 CurrentTarget => _coaster != null ? _coaster.transform.position : Vector3.zero;
@@ -50,6 +56,7 @@ namespace ReHand.Exercises
             base.Awake();
             if (_mouth == null) _mouth = FindAnyObjectByType<MouthZone>();
             if (_mouth == null) _mouth = gameObject.AddComponent<MouthZone>();
+            if (_water != null) _waterFullScale = _water.localScale;
             if (_glass == null || _coaster == null)
                 Debug.LogError("[ReHand] GraspDrinkExercise: assign the glass (GraspObject) and the coaster (PlacementSpot).", this);
         }
@@ -83,6 +90,7 @@ namespace ReHand.Exercises
 
             _glass.MoveTo(_coaster.Pose, instant: repIndex == 0);
             _glass.SetGrabbable(true);
+            SetWaterLevel(1f);
             OnRefill.Invoke();
         }
 
@@ -95,6 +103,7 @@ namespace ReHand.Exercises
                 if (_mouth.Contains(_glass.UsePoint))
                 {
                     _mouthTimer += Time.deltaTime;
+                    SetWaterLevel(Mathf.Lerp(1f, _waterLeftAfterDrink, DrinkProgress));
                     if (_mouthTimer >= _drinkHoldSeconds)
                     {
                         _drunk = true;
@@ -103,9 +112,9 @@ namespace ReHand.Exercises
                         OnDrink.Invoke();
                     }
                 }
-                else
+                else if (_mouthTimer > 0f)
                 {
-                    _mouthTimer = 0f;
+                    CancelSip();
                 }
             }
 
@@ -125,7 +134,13 @@ namespace ReHand.Exercises
         {
             if (!IsRepetitionActive) return;
             _coaster.SetHighlight(false);
-            _mouthTimer = 0f;
+            if (!_drunk) CancelSip();
+            if (IsPaused)
+            {
+                // Pausing takes the glass out of the hand: put it back, but it isn't a drop.
+                _glass.MoveTo(_coaster.Pose);
+                return;
+            }
 
             Vector3 basePos = _glass.transform.position;
             float distance = _coaster.DistanceTo(basePos);
@@ -149,6 +164,20 @@ namespace ReHand.Exercises
                 Feedback?.PlayMiss(basePos);
                 _glass.MoveTo(_coaster.Pose);
             }
+        }
+
+        private void CancelSip()
+        {
+            _mouthTimer = 0f;
+            SetWaterLevel(1f);
+        }
+
+        private void SetWaterLevel(float share)
+        {
+            if (_water == null) return;
+            Vector3 scale = _waterFullScale;
+            scale.y *= Mathf.Max(0.001f, share);
+            _water.localScale = scale;
         }
 
         protected override void OnRepetitionTimeout()

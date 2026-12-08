@@ -70,6 +70,8 @@ namespace ReHand.Exercises
         protected DataLogger Logger => DataLogger.Instance;
 
         private double _repStartSessionTime;
+        private double _repPausedSeconds;
+        private double _pauseStartSessionTime;
         private int _repStartTrackingIssues;
         private Coroutine _nextRepRoutine;
 
@@ -123,9 +125,12 @@ namespace ReHand.Exercises
         {
             if (!IsRunning) return;
             if (_nextRepRoutine != null) StopCoroutine(_nextRepRoutine);
-            if (IsRepetitionActive) OnRepetitionEnd(false);
+            // Inactive first: cleaning up drops a held object, which must not count as a release.
+            bool wasActive = IsRepetitionActive;
             IsRepetitionActive = false;
             IsRunning = false;
+            IsPaused = false;
+            if (wasActive) OnRepetitionEnd(false);
             Logger?.LogEvent("exercise_stopped", details: Summary());
             OnExerciseEnd();
             SessionContext.SetExercise("");
@@ -135,6 +140,7 @@ namespace ReHand.Exercises
         {
             if (!IsRunning || IsPaused) return;
             IsPaused = true;
+            _pauseStartSessionTime = Logger != null ? Logger.SessionTime : 0d;
             Logger?.LogEvent("exercise_paused");
             OnPauseChanged(true);
         }
@@ -143,6 +149,7 @@ namespace ReHand.Exercises
         {
             if (!IsRunning || !IsPaused) return;
             IsPaused = false;
+            if (IsRepetitionActive && Logger != null) _repPausedSeconds += Logger.SessionTime - _pauseStartSessionTime;
             Logger?.LogEvent("exercise_resumed");
             OnPauseChanged(false);
         }
@@ -194,6 +201,7 @@ namespace ReHand.Exercises
                 TargetPosition = target,
                 StartTime = _repStartSessionTime,
                 EndTime = Logger.SessionTime,
+                PausedSeconds = _repPausedSeconds,
                 Success = success,
                 FinalDistance = finalDistance,
                 TrackingIssue = trackingIssue,
@@ -245,6 +253,7 @@ namespace ReHand.Exercises
 
             RepIndex++;
             RepetitionElapsed = 0f;
+            _repPausedSeconds = 0d;
             _repStartSessionTime = Logger != null ? Logger.SessionTime : 0d;
             _repStartTrackingIssues = _inputModeManager != null ? _inputModeManager.TrackingIssueCounter : 0;
             IsRepetitionActive = true;

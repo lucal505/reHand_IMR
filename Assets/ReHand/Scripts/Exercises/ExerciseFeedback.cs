@@ -4,9 +4,9 @@ using UnityEngine;
 namespace ReHand.Exercises
 {
     /// <summary>
-    /// Sound, particles and points for the exercises. Every clip and effect is optional:
-    /// leave a slot empty and that feedback is simply skipped, so the exercises work
-    /// before the final sounds (Kenney jingles, chimes…) and VFX are imported.
+    /// Sound, particles and points for the exercises. Every clip and effect is optional, so the
+    /// exercises work before the final sounds (Kenney jingles, chimes…) and VFX are imported:
+    /// empty success, miss, drink and complete slots use simple generated tones.
     /// </summary>
     [RequireComponent(typeof(AudioSource))]
     public class ExerciseFeedback : MonoBehaviour
@@ -19,6 +19,8 @@ namespace ReHand.Exercises
         [SerializeField] private AudioClip _drinkClip;
         [SerializeField] private AudioClip _exerciseCompleteClip;
         [SerializeField, Range(0f, 1f)] private float _volume = 0.8f;
+        [Tooltip("Use simple generated tones for empty slots.")]
+        [SerializeField] private bool _generateMissingSounds = true;
 
         [Header("Effects")]
         [Tooltip("Particle prefab played on every successful repetition (star burst).")]
@@ -36,6 +38,12 @@ namespace ReHand.Exercises
         {
             _audio = GetComponent<AudioSource>();
             _audio.playOnAwake = false;
+
+            if (!_generateMissingSounds) return;
+            if (_successClip == null) _successClip = FeedbackTones.Success();
+            if (_missClip == null) _missClip = FeedbackTones.Miss();
+            if (_drinkClip == null) _drinkClip = FeedbackTones.Sip();
+            if (_exerciseCompleteClip == null) _exerciseCompleteClip = _successClip;
         }
 
         public void PlaySuccess(Vector3 position)

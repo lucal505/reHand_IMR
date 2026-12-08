@@ -6,7 +6,7 @@ using UnityEngine;
 namespace ReHand.Exercises
 {
     /// <summary>
-    /// Wraps an Interaction SDK Grabbable (made with "Add Grab Interaction") for the exercises:
+    /// Wraps an Interaction SDK Grabbable for the exercises:
     /// reports grab / release, can switch grabbing on and off, and moves the object back to a pose.
     /// Put it on the same GameObject as the Grabbable.
     /// </summary>
@@ -17,7 +17,7 @@ namespace ReHand.Exercises
         [SerializeField] private string _itemId = "object";
 
         [Tooltip("Point used to check 'at the mouth' (e.g. the glass rim), in this object's local space.")]
-        [SerializeField] private Vector3 _usePointLocal = new Vector3(0f, 0.18f, 0f);
+        [SerializeField] private Vector3 _usePointLocal = new Vector3(0f, 0.12f, 0f);
 
         [Tooltip("Seconds to glide back when returned to a pose (0 = jump).")]
         [SerializeField, Min(0f)] private float _returnDuration = 0.6f;
@@ -35,6 +35,8 @@ namespace ReHand.Exercises
         private MonoBehaviour[] _interactables;
         private Coroutine _moveRoutine;
         private bool _wasHeld;
+        private bool _inPointerEvent;
+        private bool _disablePending;
 
         protected virtual void Awake()
         {
@@ -50,9 +52,19 @@ namespace ReHand.Exercises
         protected virtual void OnEnable() => _grabbable.WhenPointerEventRaised += HandlePointerEvent;
         protected virtual void OnDisable() => _grabbable.WhenPointerEventRaised -= HandlePointerEvent;
 
-        /// <summary>Allows or blocks grabbing. Blocking also drops the object if it is held.</summary>
+        protected virtual void Update()
+        {
+            if (_disablePending) SetGrabbable(false);
+        }
+
+        /// <summary>
+        /// Allows or blocks grabbing. Blocking also drops the object if it is held. When called from a
+        /// Grabbed/Released handler, blocking waits for the next Update so the SDK can finish its own release first.
+        /// </summary>
         public void SetGrabbable(bool canGrab)
         {
+            _disablePending = !canGrab && _inPointerEvent;
+            if (_disablePending) return;
             foreach (var mb in _interactables) if (mb != null) mb.enabled = canGrab;
         }
 
@@ -108,14 +120,22 @@ namespace ReHand.Exercises
             if (held == _wasHeld) return;
             _wasHeld = held;
 
-            if (held)
+            _inPointerEvent = true;
+            try
             {
-                if (_moveRoutine != null) { StopCoroutine(_moveRoutine); _moveRoutine = null; }
-                Grabbed?.Invoke();
+                if (held)
+                {
+                    if (_moveRoutine != null) { StopCoroutine(_moveRoutine); _moveRoutine = null; }
+                    Grabbed?.Invoke();
+                }
+                else
+                {
+                    Released?.Invoke();
+                }
             }
-            else
+            finally
             {
-                Released?.Invoke();
+                _inPointerEvent = false;
             }
         }
 
