@@ -15,7 +15,7 @@ namespace ReHand.Core
         [Tooltip("Typical seated eye height, used only for the gizmo.")]
         [SerializeField] private float _gizmoEyeHeight = 1.2f;
 
-        public string StationId => _stationId;
+        public string StationId { get => _stationId; set => _stationId = value; }
 
         /// <summary>Floor position under the head, facing direction flattened to the horizontal plane.</summary>
         public Pose FloorPose

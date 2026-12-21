@@ -1,0 +1,134 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &1586667760593003044
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8127725244584560461}
+  - component: {fileID: 1299967345564261838}
+  m_Layer: 0
+  m_Name: StationManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8127725244584560461
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1586667760593003044}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 6122374391903182634}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1299967345564261838
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1586667760593003044}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d2302eac0e0b59a48b3d1d90ce4261d0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ReHand.Runtime::ReHand.Core.StationManager
+  _seatAligner: {fileID: 0}
+  _fader: {fileID: 0}
+  _effectors: {fileID: 0}
+  _marker: {fileID: 3785218825960305756}
+  _markerDistance: 1.5
+  _markerRadius: 0.25
+  _eyeHeight: 1.1
+  _disabledRigGroups:
+  - MicroGesturesLocomotionHandInteractorGroup
+  - LocomotionControllerInteractorGroup
+--- !u!1001 &2537712516409194197
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 8127725244584560461}
+    m_Modifications:
+    - target: {fileID: 8629124505382922751, guid: 0ce98dedde9525a44ae73fa92af411d0, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8629124505382922751, guid: 0ce98dedde9525a44ae73fa92af411d0, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8629124505382922751, guid: 0ce98dedde9525a44ae73fa92af411d0, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8629124505382922751, guid: 0ce98dedde9525a44ae73fa92af411d0, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8629124505382922751, guid: 0ce98dedde9525a44ae73fa92af411d0, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8629124505382922751, guid: 0ce98dedde9525a44ae73fa92af411d0, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8629124505382922751, guid: 0ce98dedde9525a44ae73fa92af411d0, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8629124505382922751, guid: 0ce98dedde9525a44ae73fa92af411d0, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8629124505382922751, guid: 0ce98dedde9525a44ae73fa92af411d0, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8629124505382922751, guid: 0ce98dedde9525a44ae73fa92af411d0, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9067268359393638056, guid: 0ce98dedde9525a44ae73fa92af411d0, type: 3}
+      propertyPath: m_Name
+      value: StationMarker
+      objectReference: {fileID: 0}
+    - target: {fileID: 9067268359393638056, guid: 0ce98dedde9525a44ae73fa92af411d0, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 0ce98dedde9525a44ae73fa92af411d0, type: 3}
+--- !u!114 &3785218825960305756 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1706873471559910025, guid: 0ce98dedde9525a44ae73fa92af411d0, type: 3}
+  m_PrefabInstance: {fileID: 2537712516409194197}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1fc12db622aeaff4d89cdf4fc26a433c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ReHand.Runtime::ReHand.Core.StationMarker
+--- !u!4 &6122374391903182634 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 8629124505382922751, guid: 0ce98dedde9525a44ae73fa92af411d0, type: 3}
+  m_PrefabInstance: {fileID: 2537712516409194197}
+  m_PrefabAsset: {fileID: 0}

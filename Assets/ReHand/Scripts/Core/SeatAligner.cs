@@ -30,6 +30,8 @@ namespace ReHand.Core
         // Identifies our locomotion events (the Interaction SDK only uses it to tell sources apart).
         private const int LocomotionEventId = 0x5EA7;
 
+        /// <summary>Seat used when the scene starts.</summary>
+        public SeatAnchor StartSeat => _startSeat;
         public SeatAnchor CurrentSeat { get; private set; }
         public event Action<SeatAnchor> Aligned;
 
@@ -54,7 +56,8 @@ namespace ReHand.Core
             yield return null;
 
             TrySubscribeRecenter();
-            AlignTo(_startSeat);
+            // Someone may have moved the player to another seat while this was waiting.
+            if (CurrentSeat == null) AlignTo(_startSeat);
         }
 
         protected virtual void OnDestroy()

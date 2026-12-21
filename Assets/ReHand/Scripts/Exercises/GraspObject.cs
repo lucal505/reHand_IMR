@@ -34,6 +34,7 @@ namespace ReHand.Exercises
         private Rigidbody _rigidbody;
         private MonoBehaviour[] _interactables;
         private Coroutine _moveRoutine;
+        private Pose _moveTarget;
         private bool _wasHeld;
         private bool _inPointerEvent;
         private bool _disablePending;
@@ -50,7 +51,14 @@ namespace ReHand.Exercises
         }
 
         protected virtual void OnEnable() => _grabbable.WhenPointerEventRaised += HandlePointerEvent;
-        protected virtual void OnDisable() => _grabbable.WhenPointerEventRaised -= HandlePointerEvent;
+        protected virtual void OnDisable()
+        {
+            _grabbable.WhenPointerEventRaised -= HandlePointerEvent;
+            if (_moveRoutine == null) return;
+            // Switching the object off kills the glide half-way: finish it now.
+            _moveRoutine = null;
+            SetPose(_moveTarget);
+        }
 
         protected virtual void Update()
         {
@@ -78,6 +86,7 @@ namespace ReHand.Exercises
                 SetPose(pose);
                 return;
             }
+            _moveTarget = pose;
             _moveRoutine = StartCoroutine(Glide(pose));
         }
 

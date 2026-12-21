@@ -4,6 +4,8 @@
     "references": [
         "ReHand.Runtime",
         "Oculus.Interaction",
+        "Oculus.VR",
+        "Unity.TextMeshPro",
         "UnityEngine.TestRunner",
         "UnityEditor.TestRunner"
     ],

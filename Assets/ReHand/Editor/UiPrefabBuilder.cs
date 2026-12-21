@@ -1,11 +1,9 @@
-using System;
 using ReHand.UI;
 using TMPro;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.Rendering;
-using Object = UnityEngine.Object;
 
 namespace ReHand.EditorTools
 {
@@ -16,10 +14,7 @@ namespace ReHand.EditorTools
     public static class UiPrefabBuilder
     {
         private const string PrefabFolder = "Assets/ReHand/Prefabs/UI";
-        private const string MaterialFolder = "Assets/ReHand/Materials";
 
-        // A 3D TextMeshPro text of size 10 is 1 m tall.
-        private const float FontUnitsPerMeter = 10f;
         private const float TitleMeters = 0.03f;
         private const float BodyMeters = 0.02f;
         private const float SmallestLabelMeters = 0.012f;
@@ -37,9 +32,9 @@ namespace ReHand.EditorTools
             }
             if (!AssetDatabase.IsValidFolder(PrefabFolder)) AssetDatabase.CreateFolder("Assets/ReHand/Prefabs", "UI");
 
-            PokeButton button = BuildPrefab<PokeButton>("PokeButton", BuildButton);
-            BuildPrefab<VrPanel>("VrPanel", panel => BuildPanel(panel, button));
-            ScreenFader fader = BuildPrefab<ScreenFader>("ScreenFader", BuildFader);
+            PokeButton button = PrefabParts.BuildPrefab<PokeButton>(PrefabFolder, "PokeButton", BuildButton);
+            PrefabParts.BuildPrefab<VrPanel>(PrefabFolder, "VrPanel", panel => BuildPanel(panel, button));
+            ScreenFader fader = PrefabParts.BuildPrefab<ScreenFader>(PrefabFolder, "ScreenFader", BuildFader);
             AssetDatabase.SaveAssets();
             AddFaderToOpenScene(fader);
             Debug.Log($"[ReHand] UI prefabs built in {PrefabFolder}.");
@@ -47,16 +42,16 @@ namespace ReHand.EditorTools
 
         private static void BuildButton(PokeButton button)
         {
-            Transform cap = Child(button.transform, "Cap");
-            Renderer face = Primitive(cap, "Face", PrimitiveType.Cube, OpaqueMaterial("M_UiButton", new Color(0.13f, 0.38f, 0.62f)));
-            Renderer plate = Primitive(button.transform, "Base", PrimitiveType.Cube, OpaqueMaterial("M_UiButtonBase", new Color(0.75f, 0.80f, 0.85f)));
+            Transform cap = PrefabParts.Child(button.transform, "Cap");
+            Renderer face = PrefabParts.Primitive(cap, "Face", PrimitiveType.Cube, PrefabParts.OpaqueMaterial("M_UiButton", new Color(0.13f, 0.38f, 0.62f)));
+            Renderer plate = PrefabParts.Primitive(button.transform, "Base", PrimitiveType.Cube, PrefabParts.OpaqueMaterial("M_UiButtonBase", new Color(0.75f, 0.80f, 0.85f)));
 
-            TMP_Text label = Text(cap, "Label", BodyMeters, TextAlignmentOptions.Center, FontStyles.Bold);
+            TMP_Text label = PrefabParts.Text(cap, "Label", BodyMeters, TextAlignmentOptions.Center, FontStyles.Bold);
             label.rectTransform.localPosition = new Vector3(0f, 0f, -0.001f);
             // Long labels shrink instead of leaving the button.
             label.enableAutoSizing = true;
-            label.fontSizeMax = BodyMeters * FontUnitsPerMeter;
-            label.fontSizeMin = SmallestLabelMeters * FontUnitsPerMeter;
+            label.fontSizeMax = BodyMeters * PrefabParts.FontUnitsPerMeter;
+            label.fontSizeMin = SmallestLabelMeters * PrefabParts.FontUnitsPerMeter;
             label.text = Texts.Ok;
 
             button.SetParts(cap, face, plate.transform, label);
@@ -64,18 +59,18 @@ namespace ReHand.EditorTools
 
         private static void BuildPanel(VrPanel panel, PokeButton buttonPrefab)
         {
-            Transform content = Child(panel.transform, "Content");
-            Renderer background = Primitive(content, "Background", PrimitiveType.Cube, OpaqueMaterial("M_UiPanel", new Color(0.07f, 0.09f, 0.12f)));
+            Transform content = PrefabParts.Child(panel.transform, "Content");
+            Renderer background = PrefabParts.Primitive(content, "Background", PrimitiveType.Cube, PrefabParts.OpaqueMaterial("M_UiPanel", new Color(0.07f, 0.09f, 0.12f)));
             background.transform.localScale = new Vector3(0.5f, 0.3f, 0.01f);
-            TMP_Text title = Text(content, "Title", TitleMeters, TextAlignmentOptions.Top, FontStyles.Bold);
-            TMP_Text body = Text(content, "Body", BodyMeters, TextAlignmentOptions.Top, FontStyles.Normal);
-            Transform row = Child(content, "Buttons");
+            TMP_Text title = PrefabParts.Text(content, "Title", TitleMeters, TextAlignmentOptions.Top, FontStyles.Bold);
+            TMP_Text body = PrefabParts.Text(content, "Body", BodyMeters, TextAlignmentOptions.Top, FontStyles.Normal);
+            Transform row = PrefabParts.Child(content, "Buttons");
             panel.SetParts(content.gameObject, background.transform, title, body, row, buttonPrefab);
         }
 
         private static void BuildFader(ScreenFader fader)
         {
-            Renderer quad = Primitive(fader.transform, "Quad", PrimitiveType.Quad, FaderMaterial());
+            Renderer quad = PrefabParts.Primitive(fader.transform, "Quad", PrimitiveType.Quad, FaderMaterial());
             quad.transform.localPosition = new Vector3(0f, 0f, FaderDistance);
             quad.transform.localScale = new Vector3(FaderSize, FaderSize, 1f);
             quad.enabled = false;
@@ -98,79 +93,9 @@ namespace ReHand.EditorTools
             Debug.Log("[ReHand] ScreenFader added to CenterEyeAnchor. Save the scene to keep it.");
         }
 
-        // ---------------------------------------------------------------- helpers
-
-        private static T BuildPrefab<T>(string name, Action<T> build) where T : Component
-        {
-            string path = $"{PrefabFolder}/{name}.prefab";
-            bool exists = AssetDatabase.LoadAssetAtPath<GameObject>(path) != null;
-            GameObject root = exists ? PrefabUtility.LoadPrefabContents(path) : new GameObject(name);
-            try
-            {
-                build(root.TryGetComponent(out T existing) ? existing : root.AddComponent<T>());
-                return PrefabUtility.SaveAsPrefabAsset(root, path).GetComponent<T>();
-            }
-            finally
-            {
-                if (exists) PrefabUtility.UnloadPrefabContents(root);
-                else Object.DestroyImmediate(root);
-            }
-        }
-
-        private static Transform Child(Transform parent, string name)
-        {
-            Transform child = parent.Find(name);
-            if (child != null) return child;
-            child = new GameObject(name).transform;
-            child.SetParent(parent, false);
-            return child;
-        }
-
-        private static Renderer Primitive(Transform parent, string name, PrimitiveType type, Material material)
-        {
-            Transform child = parent.Find(name);
-            if (child == null)
-            {
-                child = GameObject.CreatePrimitive(type).transform;
-                child.name = name;
-                child.SetParent(parent, false);
-                // Presses are measured from the tip position, not with physics.
-                Object.DestroyImmediate(child.GetComponent<Collider>());
-            }
-            var renderer = child.GetComponent<MeshRenderer>();
-            renderer.sharedMaterial = material;
-            renderer.shadowCastingMode = ShadowCastingMode.Off;
-            renderer.receiveShadows = false;
-            return renderer;
-        }
-
-        private static TMP_Text Text(Transform parent, string name, float meters, TextAlignmentOptions alignment, FontStyles style)
-        {
-            Transform child = parent.Find(name);
-            if (child == null)
-            {
-                child = new GameObject(name, typeof(RectTransform)).transform;
-                child.SetParent(parent, false);
-            }
-            var text = child.TryGetComponent(out TextMeshPro existing) ? existing : child.gameObject.AddComponent<TextMeshPro>();
-            text.fontSize = meters * FontUnitsPerMeter;
-            text.alignment = alignment;
-            text.fontStyle = style;
-            text.color = Color.white;
-            text.textWrappingMode = TextWrappingModes.Normal;
-            return text;
-        }
-
-        private static Material OpaqueMaterial(string name, Color color)
-        {
-            Material material = LoadOrCreateMaterial(name, out bool created);
-            if (created) material.SetColor("_BaseColor", color);
-            return material;
-        }
-
         private static Material FaderMaterial()
         {
-            Material material = LoadOrCreateMaterial("M_ScreenFader", out _);
+            Material material = PrefabParts.LoadOrCreateMaterial("M_ScreenFader", out _);
             material.SetFloat("_Surface", 1f);
             material.SetFloat("_Blend", 0f);
             material.SetFloat("_SrcBlend", (float)BlendMode.SrcAlpha);
@@ -186,17 +111,6 @@ namespace ReHand.EditorTools
             material.renderQueue = (int)RenderQueue.Transparent + 50;
             material.SetColor("_BaseColor", new Color(0f, 0f, 0f, 0f));
             EditorUtility.SetDirty(material);
-            return material;
-        }
-
-        private static Material LoadOrCreateMaterial(string name, out bool created)
-        {
-            string path = $"{MaterialFolder}/{name}.mat";
-            var material = AssetDatabase.LoadAssetAtPath<Material>(path);
-            created = material == null;
-            if (!created) return material;
-            material = new Material(Shader.Find("Universal Render Pipeline/Unlit"));
-            AssetDatabase.CreateAsset(material, path);
             return material;
         }
     }
