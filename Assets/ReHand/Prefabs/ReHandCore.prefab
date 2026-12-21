@@ -67,7 +67,7 @@ MonoBehaviour:
   _rightHand: {fileID: 0}
   _leftController: {fileID: 0}
   _rightController: {fileID: 0}
-  _controllerTipOffset: {x: 0, y: 0, z: 0}
+  _controllerTipOffset: {x: 0, y: 0, z: 0.05}
 --- !u!114 &5190534608976047337
 MonoBehaviour:
   m_ObjectHideFlags: 0

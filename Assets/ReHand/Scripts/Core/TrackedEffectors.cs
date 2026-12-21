@@ -33,7 +33,7 @@ namespace ReHand.Core
         [SerializeField, Interface(typeof(IController))] private Object _rightController;
 
         [Tooltip("Offset from the controller pose to the point used as the 'controller tip', in controller space.")]
-        [SerializeField] private Vector3 _controllerTipOffset = Vector3.zero;
+        [SerializeField] private Vector3 _controllerTipOffset = new Vector3(0f, 0f, 0.05f);
 
         public OVRCameraRig CameraRig => _cameraRig;
         public IHand LeftHand { get; private set; }
@@ -56,6 +56,15 @@ namespace ReHand.Core
             if (_cameraRig == null) Debug.LogError("[ReHand] TrackedEffectors: no OVRCameraRig in the scene.", this);
             if (LeftHand == null || RightHand == null || LeftController == null || RightController == null)
                 Debug.LogWarning("[ReHand] TrackedEffectors: some hand/controller references were not found; assign them in the Inspector.", this);
+        }
+
+        /// <summary>Replaces the hands and controllers found in Awake, for example with simulated ones in tests.</summary>
+        public void SetSources(IHand leftHand, IHand rightHand, IController leftController, IController rightController)
+        {
+            LeftHand = leftHand;
+            RightHand = rightHand;
+            LeftController = leftController;
+            RightController = rightController;
         }
 
         /// <summary>Head pose in tracking space.</summary>

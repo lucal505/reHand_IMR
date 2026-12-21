@@ -16,6 +16,9 @@ namespace ReHand.Exercises
         /// <summary>One soft low note.</summary>
         public static AudioClip Miss() => Notes("rehand_miss", new[] { 220f }, 0.35f, 0.25f);
 
+        /// <summary>Very short tick, for buttons.</summary>
+        public static AudioClip Click() => Notes("rehand_click", new[] { 1400f }, 0.03f, 0.4f);
+
         /// <summary>Short filtered noise, like a sip.</summary>
         public static AudioClip Sip()
         {
