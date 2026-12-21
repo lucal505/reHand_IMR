@@ -85,7 +85,28 @@ namespace ReHand.EditorTools
             return material;
         }
 
-        public static Material LoadOrCreateMaterial(string name, out bool created)
+        /// <param name="queueOffset">-50 to 50: higher is drawn later, over the others.</param>
+        public static Material TransparentMaterial(string name, Color color, int queueOffset)
+        {
+            Material material = LoadOrCreateMaterial(name, out bool created);
+            material.SetFloat("_Surface", 1f);
+            material.SetFloat("_Blend", 0f);
+            material.SetFloat("_SrcBlend", (float)BlendMode.SrcAlpha);
+            material.SetFloat("_DstBlend", (float)BlendMode.OneMinusSrcAlpha);
+            material.SetFloat("_SrcBlendAlpha", (float)BlendMode.One);
+            material.SetFloat("_DstBlendAlpha", (float)BlendMode.OneMinusSrcAlpha);
+            material.SetFloat("_ZWrite", 0f);
+            material.EnableKeyword("_SURFACE_TYPE_TRANSPARENT");
+            material.SetOverrideTag("RenderType", "Transparent");
+            material.SetShaderPassEnabled("DepthOnly", false);
+            material.SetFloat("_QueueOffset", queueOffset);
+            material.renderQueue = (int)RenderQueue.Transparent + queueOffset;
+            if (created) material.SetColor("_BaseColor", color);
+            EditorUtility.SetDirty(material);
+            return material;
+        }
+
+        private static Material LoadOrCreateMaterial(string name, out bool created)
         {
             string path = $"{MaterialFolder}/{name}.mat";
             var material = AssetDatabase.LoadAssetAtPath<Material>(path);

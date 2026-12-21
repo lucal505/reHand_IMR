@@ -57,6 +57,9 @@ namespace ReHand.UI
 
         public bool IsShown { get; private set; }
 
+        /// <summary>Horizontal distance from the head, in metres. Used by the next Show.</summary>
+        public float Distance { get => _distance; set => _distance = Mathf.Max(0.1f, value); }
+
         /// <summary>Connects the parts. Used by the prefab builder.</summary>
         public void SetParts(GameObject content, Transform background, TMP_Text title, TMP_Text body, Transform buttonRow, PokeButton buttonPrefab)
         {

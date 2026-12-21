@@ -109,6 +109,8 @@ namespace ReHand.Exercises
 
         // ---------------------------------------------------------------- control
 
+        // Also in the component's right-click menu, for testing in Play mode.
+        [ContextMenu("Start exercise")]
         public void StartExercise()
         {
             if (IsRunning) StopExercise();

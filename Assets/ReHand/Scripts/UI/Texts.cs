@@ -1,3 +1,5 @@
+using UnityEngine;
+
 namespace ReHand.UI
 {
     /// <summary>Every string the participant sees, in one place. Add new on-screen text here, not in the screens.</summary>
@@ -5,6 +7,8 @@ namespace ReHand.UI
     {
         // Buttons
         public const string Ok = "OK";
+        public const string Continue = "Continue";
+        public const string TryAgain = "Try again";
 
         // Stations, as they appear in "Go to the ..."
         public const string DiningTable = "dining table";
@@ -13,5 +17,14 @@ namespace ReHand.UI
         public const string Kitchen = "kitchen";
 
         public static string GoToStation(string station) => $"Go to the {station}";
+
+        // Calibration
+        public const string CalibrationTitle = "Your reach";
+        public const string CalibrationCheckTitle = "All good?";
+
+        public static string CalibrationInstruction(int percent) =>
+            $"Stretch your arm straight in front of you and hold it for 3 seconds.\n{percent}%";
+
+        public static string CalibrationReach(float meters) => $"We measured your reach: {Mathf.RoundToInt(meters * 100f)} cm.";
     }
 }

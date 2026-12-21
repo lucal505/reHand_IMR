@@ -3,7 +3,6 @@ using TMPro;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
-using UnityEngine.Rendering;
 
 namespace ReHand.EditorTools
 {
@@ -70,7 +69,9 @@ namespace ReHand.EditorTools
 
         private static void BuildFader(ScreenFader fader)
         {
-            Renderer quad = PrefabParts.Primitive(fader.transform, "Quad", PrimitiveType.Quad, FaderMaterial());
+            Renderer quad = PrefabParts.Primitive(fader.transform, "Quad", PrimitiveType.Quad,
+                // Drawn after every other transparent object, including panel text.
+                PrefabParts.TransparentMaterial("M_ScreenFader", new Color(0f, 0f, 0f, 0f), 50));
             quad.transform.localPosition = new Vector3(0f, 0f, FaderDistance);
             quad.transform.localScale = new Vector3(FaderSize, FaderSize, 1f);
             quad.enabled = false;
@@ -91,27 +92,6 @@ namespace ReHand.EditorTools
             PrefabUtility.InstantiatePrefab(prefab.gameObject, eye);
             EditorSceneManager.MarkSceneDirty(rig.gameObject.scene);
             Debug.Log("[ReHand] ScreenFader added to CenterEyeAnchor. Save the scene to keep it.");
-        }
-
-        private static Material FaderMaterial()
-        {
-            Material material = PrefabParts.LoadOrCreateMaterial("M_ScreenFader", out _);
-            material.SetFloat("_Surface", 1f);
-            material.SetFloat("_Blend", 0f);
-            material.SetFloat("_SrcBlend", (float)BlendMode.SrcAlpha);
-            material.SetFloat("_DstBlend", (float)BlendMode.OneMinusSrcAlpha);
-            material.SetFloat("_SrcBlendAlpha", (float)BlendMode.One);
-            material.SetFloat("_DstBlendAlpha", (float)BlendMode.OneMinusSrcAlpha);
-            material.SetFloat("_ZWrite", 0f);
-            material.EnableKeyword("_SURFACE_TYPE_TRANSPARENT");
-            material.SetOverrideTag("RenderType", "Transparent");
-            material.SetShaderPassEnabled("DepthOnly", false);
-            // After every other transparent object, including panel text.
-            material.SetFloat("_QueueOffset", 50f);
-            material.renderQueue = (int)RenderQueue.Transparent + 50;
-            material.SetColor("_BaseColor", new Color(0f, 0f, 0f, 0f));
-            EditorUtility.SetDirty(material);
-            return material;
         }
     }
 }

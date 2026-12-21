@@ -1,4 +1,5 @@
 using System;
+using ReHand.Core;
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -24,6 +25,16 @@ namespace ReHand.Exercises
 
         [Tooltip("Scaled on Y to show the water level; its pivot is at the bottom of the water. Optional.")]
         [SerializeField] private Transform _water;
+
+        [Header("Coaster position")]
+        [Tooltip("The participant's seat. The coaster goes straight in front of it. Leave empty to keep the coaster where it is.")]
+        [SerializeField] private SeatAnchor _seat;
+        [Tooltip("The table the coaster stands on. Leave empty to keep the coaster where it is.")]
+        [SerializeField] private Renderer _table;
+        [Tooltip("Distance from the seat, as a share of the participant's arm reach.")]
+        [SerializeField, Range(0.1f, 1f)] private float _coasterReach = 0.75f;
+        [Tooltip("Smallest distance between the middle of the coaster and the edges of the table, in metres.")]
+        [SerializeField, Min(0f)] private float _tableEdgeMargin = 0.08f;
 
         [Header("Drinking")]
         [Tooltip("How long the glass rim must stay at the mouth to count as a sip.")]
@@ -70,6 +81,13 @@ namespace ReHand.Exercises
             _mouth = mouth;
         }
 
+        /// <summary>Sets where the coaster is placed when the exercise starts.</summary>
+        public void SetReachPlacement(SeatAnchor seat, Renderer table)
+        {
+            _seat = seat;
+            _table = table;
+        }
+
         protected virtual void OnEnable()
         {
             if (_glass == null) return;
@@ -86,8 +104,21 @@ namespace ReHand.Exercises
 
         protected override void OnExerciseStart()
         {
+            PlaceCoaster();
             // No grabbing between repetitions: only while one is active.
             _glass.SetGrabbable(false);
+        }
+
+        /// <summary>Straight ahead at a share of the reach. Its height stays: it already stands on the table.</summary>
+        private void PlaceCoaster()
+        {
+            if (_seat == null || _table == null) return;
+            Vector3 position = ReachSpace.Point(_seat, _coasterReach, 0f, HeightLevel.Table);
+            Bounds table = _table.bounds;
+            position.x = Mathf.Clamp(position.x, table.min.x + _tableEdgeMargin, table.max.x - _tableEdgeMargin);
+            position.z = Mathf.Clamp(position.z, table.min.z + _tableEdgeMargin, table.max.z - _tableEdgeMargin);
+            position.y = _coaster.transform.position.y;
+            _coaster.transform.position = position;
         }
 
         protected override void OnRepetitionBegin(int repIndex)

@@ -32,12 +32,18 @@ namespace ReHand.Core
         public static SessionConfig Config => _config ??= SessionConfig.Load();
         private static SessionConfig _config;
 
+        /// <summary>The participant's height and reach. Typical values until they are calibrated.</summary>
+        public static CalibrationResult Calibration { get; private set; } = CalibrationResult.Default;
+
         /// <summary>Raised after any value changes.</summary>
         public static event Action Changed;
 
         public static void SetParticipant(string participantId, TrainedArm trainedArm)
         {
-            ParticipantId = string.IsNullOrWhiteSpace(participantId) ? "test" : participantId.Trim();
+            string id = string.IsNullOrWhiteSpace(participantId) ? "test" : participantId.Trim();
+            // Somebody else's measurements don't fit a new participant.
+            if (id != ParticipantId) Calibration = CalibrationResult.Default;
+            ParticipantId = id;
             TrainedArm = trainedArm;
             Changed?.Invoke();
         }
@@ -47,6 +53,12 @@ namespace ReHand.Core
         {
             _config = config ?? throw new ArgumentNullException(nameof(config));
             SetParticipant(config.participantId, config.trainedArm);
+        }
+
+        public static void SetCalibration(CalibrationResult calibration)
+        {
+            Calibration = calibration;
+            Changed?.Invoke();
         }
 
         public static void SetBlockMode(InputMode mode)
@@ -88,6 +100,7 @@ namespace ReHand.Core
         private static void ResetStatics()
         {
             _config = null;
+            Calibration = CalibrationResult.Default;
             ParticipantId = "test";
             TrainedArm = TrainedArm.Both;
             BlockMode = InputMode.None;
