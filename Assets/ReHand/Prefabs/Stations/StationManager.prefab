@@ -55,6 +55,7 @@ MonoBehaviour:
   _disabledRigGroups:
   - MicroGesturesLocomotionHandInteractorGroup
   - LocomotionControllerInteractorGroup
+  - ScrollLocomotionGate
 --- !u!1001 &2537712516409194197
 PrefabInstance:
   m_ObjectHideFlags: 0

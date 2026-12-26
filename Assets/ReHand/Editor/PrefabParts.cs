@@ -70,12 +70,47 @@ namespace ReHand.EditorTools
                 child.SetParent(parent, false);
             }
             var text = GetOrAdd<TextMeshPro>(child.gameObject);
+            Material material = TextMaterial(text.font);
+            if (material != null) text.fontSharedMaterial = material;
             text.fontSize = meters * FontUnitsPerMeter;
             text.alignment = alignment;
             text.fontStyle = style;
             text.color = Color.white;
             text.textWrappingMode = TextWrappingModes.Normal;
             return text;
+        }
+
+        /// <summary>
+        /// The font's material on TMP's URP shader. With single-pass stereo, TMP's default Mobile shader is drawn
+        /// a few centimetres away from URP geometry, so text sank behind the panels and showed only from some angles.
+        /// </summary>
+        private static Material TextMaterial(TMP_FontAsset font)
+        {
+            const string shaderPath = "Assets/TextMesh Pro/Shaders/TMP_SDF-URP Unlit.shadergraph";
+            const string name = "M_UiText";
+            var shader = AssetDatabase.LoadAssetAtPath<Shader>(shaderPath);
+            if (font == null || font.material == null || shader == null)
+            {
+                Debug.LogWarning($"[ReHand] {shaderPath} or the default TMP font is missing: text keeps TMP's default material.");
+                return null;
+            }
+
+            string path = $"{MaterialFolder}/{name}.mat";
+            var material = AssetDatabase.LoadAssetAtPath<Material>(path);
+            if (material == null)
+            {
+                material = new Material(font.material) { name = name };
+                material.shader = shader;
+                AssetDatabase.CreateAsset(material, path);
+            }
+            else if (material.shader != shader)
+            {
+                material.shader = shader;
+            }
+            // TMP only accepts a material that uses the font's own atlas.
+            material.SetTexture(ShaderUtilities.ID_MainTex, font.atlasTexture);
+            EditorUtility.SetDirty(material);
+            return material;
         }
 
         public static Material OpaqueMaterial(string name, Color color)

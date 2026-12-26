@@ -36,11 +36,16 @@ namespace ReHand.Core
         [SerializeField, Min(0.5f)] private float _eyeHeight = 1.1f;
 
         [Header("Rig")]
-        [Tooltip("Rig objects switched off so a seated participant can't walk, turn or teleport with them.")]
-        [SerializeField] private string[] _disabledRigGroups =
+        [Tooltip("Rig objects switched off so a seated participant can't walk, turn or teleport with them. " +
+                 "ScrollLocomotionGate must be among them: it switches LocomotionControllerInteractorGroup back on.")]
+        [SerializeField] private string[] _disabledRigGroups = (string[])DefaultDisabledRigGroups.Clone();
+
+        /// <summary>The rig objects switched off by default. Used by the prefab builder.</summary>
+        public static readonly string[] DefaultDisabledRigGroups =
         {
             "MicroGesturesLocomotionHandInteractorGroup",
             "LocomotionControllerInteractorGroup",
+            "ScrollLocomotionGate",
         };
 
         /// <summary>Station the participant is at.</summary>
@@ -58,6 +63,15 @@ namespace ReHand.Core
 
         /// <summary>Sets the marker from code. The rest is found in the scene.</summary>
         public void SetMarker(StationMarker marker) => _marker = marker;
+
+        /// <summary>Adds the default rig objects that are missing from the list, keeping any added in the Inspector.</summary>
+        public void AddDefaultDisabledRigGroups()
+        {
+            var groups = new List<string>(_disabledRigGroups ?? Array.Empty<string>());
+            foreach (string name in DefaultDisabledRigGroups)
+                if (!groups.Contains(name)) groups.Add(name);
+            _disabledRigGroups = groups.ToArray();
+        }
 
         protected virtual void Awake()
         {

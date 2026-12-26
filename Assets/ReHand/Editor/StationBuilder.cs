@@ -114,6 +114,7 @@ namespace ReHand.EditorTools
             // Hidden until it is needed.
             marker.gameObject.SetActive(false);
             manager.SetMarker(marker);
+            manager.AddDefaultDisabledRigGroups();
         }
 
         // ---------------------------------------------------------------- scene
