@@ -1022,42 +1022,42 @@ MonoBehaviour:
   m_Name: Standalone
   m_EditorClassIdentifier: Unity.XR.OpenXR::UnityEngine.XR.OpenXR.OpenXRSettings
   features:
-  - {fileID: -8923874142726356883}
-  - {fileID: 6245590470864832749}
-  - {fileID: 1137852491503699548}
-  - {fileID: 226960643826346740}
-  - {fileID: 1578646488891025406}
-  - {fileID: 7297093675268861968}
-  - {fileID: 4747183625294660956}
-  - {fileID: -8068981847781050558}
-  - {fileID: -4457438510134464569}
-  - {fileID: 4999834098950609937}
-  - {fileID: 7640239646338380742}
-  - {fileID: -2943181297379543946}
-  - {fileID: 6547597617574755068}
-  - {fileID: -2667291443056451965}
-  - {fileID: -8381081913865467965}
-  - {fileID: -6270841029139391535}
-  - {fileID: 1441193107118576093}
   - {fileID: 4207996093952186427}
-  - {fileID: -4819909354823043055}
-  - {fileID: -2088582053162487075}
-  - {fileID: 758198598580239603}
-  - {fileID: 6711583094382529900}
-  - {fileID: -6507907812472942959}
+  - {fileID: 1137852491503699548}
+  - {fileID: 7297093675268861968}
   - {fileID: 8047707638117701764}
-  - {fileID: -1529036123040197276}
-  - {fileID: 8472110112508921661}
-  - {fileID: 8862561619359490977}
-  - {fileID: -9064765718957013661}
-  - {fileID: 8051531329980081961}
-  - {fileID: -1688380463895091971}
   - {fileID: 4960882817943840526}
-  - {fileID: 6928756309686944161}
-  - {fileID: -4122322425398008251}
-  - {fileID: 3570700607732919287}
-  - {fileID: -1773339876353608706}
+  - {fileID: -1529036123040197276}
+  - {fileID: 1441193107118576093}
+  - {fileID: 7640239646338380742}
+  - {fileID: 758198598580239603}
+  - {fileID: -2943181297379543946}
+  - {fileID: -4457438510134464569}
   - {fileID: -355759617330329504}
+  - {fileID: -1773339876353608706}
+  - {fileID: 1578646488891025406}
+  - {fileID: -4819909354823043055}
+  - {fileID: -8381081913865467965}
+  - {fileID: -6507907812472942959}
+  - {fileID: 3570700607732919287}
+  - {fileID: 4747183625294660956}
+  - {fileID: 4999834098950609937}
+  - {fileID: 6711583094382529900}
+  - {fileID: 8472110112508921661}
+  - {fileID: -9064765718957013661}
+  - {fileID: -1688380463895091971}
+  - {fileID: 6928756309686944161}
+  - {fileID: 8862561619359490977}
+  - {fileID: -2088582053162487075}
+  - {fileID: -6270841029139391535}
+  - {fileID: 6245590470864832749}
+  - {fileID: 226960643826346740}
+  - {fileID: 8051531329980081961}
+  - {fileID: -2667291443056451965}
+  - {fileID: -8923874142726356883}
+  - {fileID: 6547597617574755068}
+  - {fileID: -8068981847781050558}
+  - {fileID: -4122322425398008251}
   customLoaderName: 
   m_renderMode: 1
   m_latencyOptimization: 0
@@ -1252,7 +1252,16 @@ MonoBehaviour:
   required: 0
   customRuntimeLoaderName: 
   m_ApiLayers:
-    m_Collection: []
+    m_Collection:
+    - m_Json:
+        name: XR_APILAYER_METAX_operator
+        library_path: ./XrApiLayer_METAX_operator.dll
+        api_version: 1.1
+        implementation_version: 1
+        description: API layer that providing agentic interface for OpenXR
+      m_JsonFileName: XrApiLayer_METAX_operator.json
+      m_LibraryArchitecture: 1
+      m_IsEnabled: 1
 --- !u!114 &4257264736024818381
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1667,7 +1676,7 @@ MonoBehaviour:
   required: 0
   customRuntimeLoaderName: 
   m_WideMotionModeEnabled: 0
-  m_ControllerDrivenHandPoses: 0
+  m_ControllerDrivenHandPoses: 1
 --- !u!114 &7297093675268861968
 MonoBehaviour:
   m_ObjectHideFlags: 0
