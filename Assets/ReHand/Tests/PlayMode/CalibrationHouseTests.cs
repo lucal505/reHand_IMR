@@ -38,6 +38,8 @@ namespace ReHand.Tests
             _right = new FakeHand();
             _effectors.SetSources(_left, _right, null, null);
             SessionContext.SetConfig(new SessionConfig { participantId = "test", dominantHand = DominantHand.Right });
+            // The simulator may report controllers, which would switch the mode away from the simulated hand.
+            Object.FindAnyObjectByType<InputModeManager>().enabled = false;
             SessionContext.SetActiveMode(InputMode.Hands);
             yield return null;
         }
