@@ -16,7 +16,7 @@ namespace ReHand.Session
         [SerializeField] private TrackedEffectors _effectors;
         [Tooltip("The panel with the instructions and the question.")]
         [SerializeField] private VrPanel _panel;
-        [Tooltip("Shown when it doesn't work: a see-through arm, 1 m long, starting at the shoulder and pointing along +Z.")]
+        [Tooltip("Shows the pose while measuring: a see-through arm, 1 m long, starting at the shoulder and pointing along +Z.")]
         [SerializeField] private Transform _ghostArm;
 
         [Header("Measuring")]
@@ -26,7 +26,7 @@ namespace ReHand.Session
         [SerializeField, Min(0f)] private float _minReach = 0.35f;
         [Tooltip("How far the hand may move during the hold, in metres.")]
         [SerializeField, Min(0.001f)] private float _stillRadius = 0.03f;
-        [Tooltip("Show the ghost arm after this many seconds without success.")]
+        [Tooltip("After this many seconds without success, start again and put the ghost arm back in front of the participant.")]
         [SerializeField, Min(1f)] private float _helpAfterSeconds = 20f;
 
         [Header("Placement")]
@@ -34,7 +34,11 @@ namespace ReHand.Session
         [SerializeField, Min(0.1f)] private float _instructionDistance = 1.2f;
         [Tooltip("The instructions are this many times bigger than a normal panel, because they are further away.")]
         [SerializeField, Min(0.1f)] private float _instructionScale = 2f;
-        [Tooltip("Distance of the question with its buttons, in metres. Close enough to press.")]
+        [Tooltip("Distance of the question with its buttons, as a part of the measured reach. Below 1, so it can be pressed without leaning.")]
+        [SerializeField, Range(0.5f, 0.95f)] private float _questionReachFraction = 0.8f;
+        [Tooltip("The question is never closer than this, in metres.")]
+        [SerializeField, Min(0.1f)] private float _minQuestionDistance = 0.3f;
+        [Tooltip("The question is never further than this, in metres.")]
         [SerializeField, Min(0.1f)] private float _questionDistance = 0.5f;
         [Tooltip("From the middle of the body to the shoulder, in metres. Used to place the ghost arm.")]
         [SerializeField, Min(0f)] private float _shoulderOffset = 0.18f;
@@ -68,7 +72,7 @@ namespace ReHand.Session
                 CalibrationResult result = hold.Result;
 
                 bool answered = false;
-                _panel.Distance = _questionDistance;
+                _panel.Distance = Mathf.Clamp(result.armReach * _questionReachFraction, _minQuestionDistance, _questionDistance);
                 _panel.transform.localScale = Vector3.one;
                 _panel.Show(Texts.CalibrationCheckTitle, Texts.CalibrationReach(result.armReach),
                     (Texts.Continue, () => { accepted = true; answered = true; }),
@@ -106,6 +110,9 @@ namespace ReHand.Session
             while (!hold.IsDone)
             {
                 yield return null;
+                // Also tries again if the participant was looking straight up or down.
+                if (_ghostArm != null && !_ghostArm.gameObject.activeSelf) ShowGhostArm(isLeft);
+
                 EffectorSample effector = _effectors.GetEffector(isLeft, SessionContext.ActiveMode);
                 if (effector.Valid) hold.Add(_effectors.GetHeadTrackingPose().position, effector.TrackingPosition, Time.unscaledDeltaTime);
                 else hold.Restart();

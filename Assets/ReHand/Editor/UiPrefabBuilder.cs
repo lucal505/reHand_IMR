@@ -1,3 +1,5 @@
+using Oculus.Interaction;
+using Oculus.Interaction.Surfaces;
 using ReHand.UI;
 using TMPro;
 using UnityEditor;
@@ -54,6 +56,17 @@ namespace ReHand.EditorTools
             label.text = Texts.Ok;
 
             button.SetParts(cap, face, plate.transform, label);
+
+            // A trigger, so it never bumps into the glass or the player.
+            var collider = PrefabParts.GetOrAdd<BoxCollider>(button.gameObject);
+            collider.isTrigger = true;
+            var surface = PrefabParts.GetOrAdd<ColliderSurface>(button.gameObject);
+            surface.InjectAllColliderSurface(collider);
+            var pointable = PrefabParts.GetOrAdd<PointableElement>(button.gameObject);
+            var ray = PrefabParts.GetOrAdd<RayInteractable>(button.gameObject);
+            ray.InjectAllRayInteractable(surface);
+            ray.InjectOptionalPointableElement(pointable);
+            button.SetRayParts(pointable, collider);
         }
 
         private static void BuildPanel(VrPanel panel, PokeButton buttonPrefab)

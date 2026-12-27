@@ -25,6 +25,6 @@ namespace ReHand.UI
         public static string CalibrationInstruction(int percent) =>
             $"Stretch your arm straight in front of you and hold it for 3 seconds.\n{percent}%";
 
-        public static string CalibrationReach(float meters) => $"We measured your reach: {Mathf.RoundToInt(meters * 100f)} cm.";
+        public static string CalibrationReach(float meters) => $"We measured your reach: {Mathf.RoundToInt(meters * 100f)} cm.\nBring your arm back, then press a button.";
     }
 }

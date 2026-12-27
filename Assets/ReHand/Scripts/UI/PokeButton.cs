@@ -1,4 +1,5 @@
 using System;
+using Oculus.Interaction;
 using ReHand.Core;
 using ReHand.Exercises;
 using TMPro;
@@ -7,7 +8,8 @@ using UnityEngine;
 namespace ReHand.UI
 {
     /// <summary>
-    /// A 3D button pressed by pushing an index fingertip or a controller tip through its front face.
+    /// A 3D button pressed by pushing an index fingertip or a controller tip through its front face,
+    /// or by pointing at it and pinching or pulling the trigger.
     /// The front face is the local XY plane at z = 0 and looks along -Z, so its label reads correctly
     /// to someone looking along +Z. The face stays where it is; only the cap moves in.
     /// </summary>
@@ -64,6 +66,10 @@ namespace ReHand.UI
         [SerializeField] private Transform _basePlate;
         [Tooltip("The text on the cap.")]
         [SerializeField] private TMP_Text _label;
+        [Tooltip("Receives the pointer events of the hand and controller rays.")]
+        [SerializeField] private PointableElement _pointable;
+        [Tooltip("What the rays hit. Follows the size of the button.")]
+        [SerializeField] private BoxCollider _rayTarget;
 
         /// <summary>Raised once per press.</summary>
         public event Action Pressed;
@@ -91,7 +97,7 @@ namespace ReHand.UI
             }
         }
 
-        /// <summary>True while a tip is within the hover distance and the button can be pressed.</summary>
+        /// <summary>True while a tip is within the hover distance or a ray points at the button, and it can be pressed.</summary>
         public bool IsHovered { get; private set; }
 
         private struct Tip
@@ -106,6 +112,7 @@ namespace ReHand.UI
         private Tip _left;
         private Tip _right;
         private bool _waitingForLeave;
+        private bool _raySelected;
         private float _nextPressTime;
         private float _flashUntil;
         private MaterialPropertyBlock _block;
@@ -117,6 +124,14 @@ namespace ReHand.UI
             _capRenderer = capRenderer;
             _basePlate = basePlate;
             _label = label;
+            ApplySize();
+        }
+
+        /// <summary>Connects what the rays use. Used by the prefab builder.</summary>
+        public void SetRayParts(PointableElement pointable, BoxCollider rayTarget)
+        {
+            _pointable = pointable;
+            _rayTarget = rayTarget;
             ApplySize();
         }
 
@@ -143,10 +158,23 @@ namespace ReHand.UI
             _left = default;
             _right = default;
             _waitingForLeave = false;
+            _raySelected = false;
+            if (_pointable != null) _pointable.WhenPointerEventRaised += HandlePointerEvent;
             _flashUntil = 0f;
             IsHovered = false;
             MoveCap(0f);
             Tint();
+        }
+
+        protected virtual void OnDisable()
+        {
+            if (_pointable != null) _pointable.WhenPointerEventRaised -= HandlePointerEvent;
+        }
+
+        // The press waits for Update: a listener may hide the button, which must not happen while the ray is still using it.
+        private void HandlePointerEvent(PointerEvent evt)
+        {
+            if (evt.Type == PointerEventType.Select) _raySelected = true;
         }
 
         protected virtual void Update()
@@ -160,7 +188,8 @@ namespace ReHand.UI
                 pushed |= Track(false, ref _right, ref distance, ref depth);
             }
 
-            bool press = pushed && _interactable && !_waitingForLeave && Time.unscaledTime >= _nextPressTime;
+            bool press = ((pushed && !_waitingForLeave) || _raySelected) && _interactable && Time.unscaledTime >= _nextPressTime;
+            _raySelected = false;
             if (press)
             {
                 _waitingForLeave = true;
@@ -168,7 +197,8 @@ namespace ReHand.UI
             }
             if (!_left.Inside && !_right.Inside) _waitingForLeave = false;
 
-            IsHovered = _interactable && distance <= _hoverDistance;
+            bool pointedAt = _pointable != null && _pointable.PointsCount > 0;
+            IsHovered = _interactable && (distance <= _hoverDistance || pointedAt);
             float travel = 0f;
             if (_interactable) travel = Time.unscaledTime < _flashUntil ? _pressDepth : Mathf.Clamp(depth, 0f, _pressDepth);
             if (_cap != null) MoveCap(Mathf.MoveTowards(_cap.localPosition.z, travel, CapSpeed * Time.unscaledDeltaTime));
@@ -251,6 +281,11 @@ namespace ReHand.UI
             {
                 _basePlate.localPosition = new Vector3(0f, 0f, BasePlateZ);
                 _basePlate.localScale = new Vector3(_size.x + 2f * BasePlateMargin, _size.y + 2f * BasePlateMargin, BasePlateThickness);
+            }
+            if (_rayTarget != null)
+            {
+                _rayTarget.center = new Vector3(0f, 0f, CapThickness * 0.5f);
+                _rayTarget.size = new Vector3(_size.x, _size.y, CapThickness);
             }
             if (_label != null)
                 _label.rectTransform.sizeDelta = new Vector2(_size.x - 2f * LabelMargin, _size.y - 2f * LabelMargin);

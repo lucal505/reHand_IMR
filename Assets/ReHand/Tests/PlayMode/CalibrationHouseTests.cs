@@ -3,6 +3,7 @@ using System.Collections;
 using System.IO;
 using System.Linq;
 using NUnit.Framework;
+using Oculus.Interaction;
 using ReHand.Core;
 using ReHand.Exercises;
 using ReHand.Session;
@@ -66,6 +67,7 @@ namespace ReHand.Tests
         public IEnumerator Run_MeasuresTheDominantArm_AndTryAgainMeasuresAgain()
         {
             var panel = _calibration.GetComponentInChildren<VrPanel>(true);
+            GameObject ghostArm = _calibration.transform.Find("GhostArm").gameObject;
             bool done = false;
             IEnumerator Run()
             {
@@ -75,8 +77,12 @@ namespace ReHand.Tests
             _calibration.StartCoroutine(Run());
 
             StretchTo(_left, 0.80f);
-            StretchTo(_right, 0.50f);
-            yield return WaitForQuestion(panel);
+            yield return null;
+            yield return null;
+            Assert.IsTrue(ghostArm.activeSelf, "the pose is shown from the start");
+            yield return WaitForQuestion(panel, 0.40f);
+            Assert.IsFalse(ghostArm.activeSelf, "the ghost arm must not cover the question");
+            Assert.That(ButtonDistance(panel), Is.InRange(0.25f, 0.37f), "a short reach must get to the buttons");
             Assert.AreEqual(CalibrationResult.Default, SessionContext.Calibration, "nothing is kept before Continue");
 
             StretchTo(_right, 0.70f);
@@ -84,8 +90,10 @@ namespace ReHand.Tests
             yield return null;
             yield return null;
             Assert.IsFalse(done);
-            yield return WaitForQuestion(panel);
-            Press(panel, Texts.Continue);
+            Assert.IsTrue(ghostArm.activeSelf, "shown again after Try again");
+            yield return WaitForQuestion(panel, 0.70f);
+            Assert.That(ButtonDistance(panel), Is.InRange(0.40f, 0.55f), "a long reach must not push the buttons away");
+            yield return PointAndSelect(panel, Texts.Continue);
             yield return null;
             yield return null;
 
@@ -131,14 +139,43 @@ namespace ReHand.Tests
         private void StretchTo(FakeHand hand, float reach) =>
             hand.Tip = _effectors.TrackingSpace.TransformPoint(_effectors.GetHeadTrackingPose().position + new Vector3(0f, -0.25f, reach));
 
-        private static IEnumerator WaitForQuestion(VrPanel panel)
+        // Keeps the right hand stretched relative to the head, because the scene moves the participant to the seat after loading.
+        private IEnumerator WaitForQuestion(VrPanel panel, float reach)
         {
             float deadline = Time.realtimeSinceStartup + 8f;
             while (!panel.GetComponentsInChildren<PokeButton>().Any(b => b.Label == Texts.Continue))
             {
                 if (Time.realtimeSinceStartup > deadline) Assert.Fail("The question never appeared.");
+                StretchTo(_right, reach);
                 yield return null;
             }
+        }
+
+        /// <summary>Horizontal distance from the head to the furthest button, measured like the reach.</summary>
+        private float ButtonDistance(VrPanel panel) =>
+            panel.GetComponentsInChildren<PokeButton>()
+                .Max(b => Vector3.ProjectOnPlane(b.transform.position - _effectors.Head.position, Vector3.up).magnitude);
+
+        /// <summary>Points a ray at the button and pulls the trigger, or pinches: both arrive as the same Select.</summary>
+        private static IEnumerator PointAndSelect(VrPanel panel, string label)
+        {
+            PokeButton button = panel.GetComponentsInChildren<PokeButton>().First(b => b.Label == label);
+            var origin = new GameObject("Ray");
+            origin.SetActive(false);
+            var selector = origin.AddComponent<VirtualSelector>();
+            var ray = origin.AddComponent<RayInteractor>();
+            ray.InjectAllRayInteractor(selector, origin.transform);
+            origin.transform.SetPositionAndRotation(button.transform.position - button.transform.forward * 0.2f, button.transform.rotation);
+            origin.SetActive(true);
+            yield return null;
+            yield return null;
+            Assert.IsTrue(button.IsHovered, "the ray must find the button");
+            Assert.IsTrue(panel.IsShown, "pointing alone must not press");
+            selector.Select();
+            yield return null;
+            yield return null;
+            selector.Unselect();
+            Object.Destroy(origin);
         }
 
         private static void Press(VrPanel panel, string label) =>
