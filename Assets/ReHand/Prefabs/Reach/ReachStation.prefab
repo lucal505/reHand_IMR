@@ -74,7 +74,7 @@ MonoBehaviour:
   _repetitions: 10
   _repetitionTimeoutSeconds: 10
   _delayBetweenRepetitions: 1
-  _autoStart: 1
+  _autoStart: 0
   _autoStartDelay: 3
   _inputModeManager: {fileID: 0}
   _feedback: {fileID: 4138143213104381502}

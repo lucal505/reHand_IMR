@@ -25,7 +25,7 @@ The user of our app is an adult doing upper-limb rehabilitation after a stroke, 
     - The house has one station per exercise: **hallway** (reaching), **kitchen** (sorting), **dining table** (grasping and drinking)
     - The user teleports to the next station by pointing at a glowing floor marker and confirming (pinch with hands, thumbstick/trigger with controllers); only the station markers are valid destinations
     - A short fade hides each teleport to avoid motion sickness, and the user always arrives facing the station
-    - The therapist can switch on automatic travel instead: after each exercise the app fades out and moves the user to the next station by itself
+    - By default the app travels by itself instead: after each break a panel describes the next exercise for a few seconds, then the view fades and the user is moved to its station
 - **Goal: do the rehabilitation exercises**
   - **Activity: grasp and drink (dining table)**
     - Everyday objects appear on the table one at a time: a glass of water, a mug and a bottle (cylinders), an apple or orange (ball), a small box of tea (cube), in three sizes
@@ -64,7 +64,7 @@ The second user is the team member or physiotherapist who runs the session. They
     - Enter the participant ID and basic data: age group, dominant hand, affected arm, previous VR experience
     - Automatic mode order: odd IDs start with hands, even IDs with controllers, with a manual override
     - Choose the exercises included and the number of repetitions for each (10 by default)
-    - Choose how the user moves between stations: teleport by themselves (default) or automatic travel
+    - Choose how the user moves between stations: automatic travel (default) or teleport by themselves
 - **Goal: collect reliable data and compare the two modes**
   - **Activity: log data automatically**
     - For every repetition: participant ID, mode, station, exercise, object or target, target position, start and end time, success or miss, final distance to the target

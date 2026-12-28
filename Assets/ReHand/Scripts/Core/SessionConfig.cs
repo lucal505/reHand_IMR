@@ -42,7 +42,7 @@ namespace ReHand.Core
         Hard = 2,
     }
 
-    /// <summary>Order of the steps (targets, objects) inside an exercise.</summary>
+    /// <summary>Order of the exercises, and of the scenarios inside the grasp exercise.</summary>
     public enum StepOrder
     {
         Fixed = 0,
@@ -75,7 +75,7 @@ namespace ReHand.Core
         public List<string> exercises = new List<string> { "reach", "sort", "grasp" };
         public int repetitions = 10;
         public StepOrder stepOrder = StepOrder.Shuffled;
-        public TravelMode travel = TravelMode.Teleport;
+        public TravelMode travel = TravelMode.Automatic;
 
         public static string FilePath => Path.Combine(Application.persistentDataPath, "session_config.json");
 

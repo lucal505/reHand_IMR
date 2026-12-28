@@ -37,8 +37,8 @@ namespace ReHand.Exercises
         [SerializeField, Min(0f)] private float _delayBetweenRepetitions = 1.5f;
 
         [Header("Testing")]
-        [Tooltip("Start by itself after the delay below. Turn off once SessionManager starts the exercises.")]
-        [SerializeField] private bool _autoStart = true;
+        [Tooltip("Start by itself after the delay below. Off, because SessionManager starts the exercises.")]
+        [SerializeField] private bool _autoStart = false;
         [SerializeField, Min(0f)] private float _autoStartDelay = 3f;
 
         [Header("Optional")]

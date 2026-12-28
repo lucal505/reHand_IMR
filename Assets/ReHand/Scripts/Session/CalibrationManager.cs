@@ -94,6 +94,15 @@ namespace ReHand.Session
             IsRunning = false;
         }
 
+        /// <summary>Cleans up after Run was stopped halfway. The calibration stays as it was.</summary>
+        public void Cancel()
+        {
+            _panel.Hide();
+            if (_ghostArm != null) _ghostArm.gameObject.SetActive(false);
+            IsRunning = false;
+            DataLogger.Instance?.LogEvent("calibration_skipped");
+        }
+
         private IEnumerator Measure(ReachHold hold)
         {
             // For both arms, measure the dominant one.

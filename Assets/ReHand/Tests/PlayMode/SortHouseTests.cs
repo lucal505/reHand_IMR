@@ -7,6 +7,7 @@ using NUnit.Framework;
 using Oculus.Interaction;
 using ReHand.Core;
 using ReHand.Exercises;
+using ReHand.Session;
 using ReHand.UI;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -28,6 +29,7 @@ namespace ReHand.Tests
             // Without a headset the Meta SDK logs errors that have nothing to do with the exercise.
             LogAssert.ignoreFailingMessages = true;
             yield return SceneManager.LoadSceneAsync("house", LoadSceneMode.Single);
+            Object.FindAnyObjectByType<SessionManager>().StopSession();
             foreach (ExerciseBase exercise in Object.FindObjectsByType<ExerciseBase>(FindObjectsInactive.Include)) exercise.AutoStart = false;
             _exercise = Object.FindAnyObjectByType<SortExercise>(FindObjectsInactive.Include);
             SessionContext.SetConfig(new SessionConfig { participantId = "test", travel = TravelMode.Automatic });

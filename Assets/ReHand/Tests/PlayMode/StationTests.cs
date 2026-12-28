@@ -7,6 +7,7 @@ using NUnit.Framework;
 using Oculus.Interaction;
 using Oculus.Interaction.Locomotion;
 using ReHand.Core;
+using ReHand.Session;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.TestTools;
@@ -28,6 +29,7 @@ namespace ReHand.Tests
             // Without a headset the Meta SDK logs errors that have nothing to do with the stations.
             LogAssert.ignoreFailingMessages = true;
             yield return SceneManager.LoadSceneAsync("house", LoadSceneMode.Single);
+            Object.FindAnyObjectByType<SessionManager>().StopSession();
             _manager = Object.FindAnyObjectByType<StationManager>();
             _effectors = Object.FindAnyObjectByType<TrackedEffectors>();
             _hand = new FakeHand();
@@ -82,6 +84,8 @@ namespace ReHand.Tests
         [UnityTest]
         public IEnumerator Teleport_WaitsUntilTheMarkerIsSelected()
         {
+            // Wherever the scene starts.
+            yield return _manager.GoTo("dining_table", automatic: true);
             Travel(TravelMode.Teleport);
             yield return _manager.GoTo("dining_table");
             StationMarker marker = Object.FindAnyObjectByType<StationMarker>(FindObjectsInactive.Include);
@@ -106,6 +110,8 @@ namespace ReHand.Tests
         [UnityTest]
         public IEnumerator Teleport_ARayCanSelectTheMarkerAtEveryStation()
         {
+            // Wherever the scene starts.
+            yield return _manager.GoTo("dining_table", automatic: true);
             Travel(TravelMode.Teleport);
             StationMarker marker = Object.FindAnyObjectByType<StationMarker>(FindObjectsInactive.Include);
             var origin = new GameObject("Ray");

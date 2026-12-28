@@ -48,7 +48,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 783affda349857f428002fe60a4bff4b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ReHand.Core.DataLogger
-  _autoStartSession: 1
+  _autoStartSession: 0
   _flushIntervalSeconds: 1
 --- !u!114 &6135095829315334587
 MonoBehaviour:

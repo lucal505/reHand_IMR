@@ -49,8 +49,8 @@ namespace ReHand.Core
     {
         public static DataLogger Instance { get; private set; }
 
-        [Tooltip("Start a session automatically (participant from SessionContext, 'test' by default). Turn off once SessionManager starts sessions.")]
-        [SerializeField] private bool _autoStartSession = true;
+        [Tooltip("Start a session automatically (participant from SessionContext, 'test' by default). Off, because SessionManager starts the session.")]
+        [SerializeField] private bool _autoStartSession = false;
 
         [Tooltip("Flush buffered rows to disk at this interval, so a crash or the headset going to sleep loses at most this much data.")]
         [SerializeField, Min(0.1f)] private float _flushIntervalSeconds = 1f;

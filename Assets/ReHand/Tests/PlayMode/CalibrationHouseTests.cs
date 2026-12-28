@@ -30,9 +30,10 @@ namespace ReHand.Tests
             // Without a headset the Meta SDK logs errors that have nothing to do with calibration.
             LogAssert.ignoreFailingMessages = true;
             yield return SceneManager.LoadSceneAsync("house", LoadSceneMode.Single);
+            Object.FindAnyObjectByType<SessionManager>().StopSession();
             _effectors = Object.FindAnyObjectByType<TrackedEffectors>();
             _calibration = Object.FindAnyObjectByType<CalibrationManager>();
-            _exercise = Object.FindAnyObjectByType<GraspExercise>();
+            _exercise = Object.FindAnyObjectByType<GraspExercise>(FindObjectsInactive.Include);
             _exercise.AutoStart = false;
             _left = new FakeHand();
             _right = new FakeHand();
@@ -42,6 +43,8 @@ namespace ReHand.Tests
             Object.FindAnyObjectByType<InputModeManager>().enabled = false;
             SessionContext.SetActiveMode(InputMode.Hands);
             yield return null;
+            // Wherever the scene starts.
+            yield return Object.FindAnyObjectByType<StationManager>().GoTo("dining_table", automatic: true);
         }
 
         [UnityTearDown]

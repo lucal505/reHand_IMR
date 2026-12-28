@@ -1,6 +1,8 @@
+using System.Collections;
 using System.Linq;
 using ReHand.Core;
 using ReHand.Exercises;
+using ReHand.Session;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
@@ -9,7 +11,7 @@ namespace ReHand.EditorTools
 {
     /// <summary>
     /// Menu shortcuts to try one exercise: enters Play mode and goes straight to its station, without changing the
-    /// start seat in the scene. The exercise then starts by itself.
+    /// start seat in the scene, then starts the exercise. The session itself doesn't run.
     /// </summary>
     [InitializeOnLoad]
     internal static class StationPlayer
@@ -47,20 +49,30 @@ namespace ReHand.EditorTools
                 Debug.LogWarning($"[ReHand] The open scene has no '{exerciseId}' exercise at any station. Is its branch merged?");
                 return;
             }
-            SessionState.SetString(PendingKey, station.Id);
+            SessionState.SetString(PendingKey, exerciseId);
             EditorApplication.EnterPlaymode();
         }
 
         private static void HandlePlayMode(PlayModeStateChange change)
         {
             if (change != PlayModeStateChange.EnteredPlayMode) return;
-            string station = SessionState.GetString(PendingKey, "");
+            string exerciseId = SessionState.GetString(PendingKey, "");
             SessionState.EraseString(PendingKey);
-            if (station == "") return;
+            if (exerciseId == "") return;
+            var session = Object.FindAnyObjectByType<SessionManager>();
+            if (session != null) session.StopSession();
             var stations = Object.FindAnyObjectByType<StationManager>();
             // For this run only: the saved session config stays as it is.
             SessionContext.Config.travel = TravelMode.Automatic;
-            stations.StartCoroutine(stations.GoTo(station));
+            stations.StartCoroutine(TravelAndStart(stations, exerciseId));
+        }
+
+        private static IEnumerator TravelAndStart(StationManager stations, string exerciseId)
+        {
+            ExerciseBase exercise = Object.FindObjectsByType<ExerciseBase>(FindObjectsInactive.Include).First(e => e.ExerciseId == exerciseId);
+            if (DataLogger.Instance != null) DataLogger.Instance.StartSession();
+            yield return stations.GoTo(exercise.GetComponentInParent<Station>(true).Id);
+            exercise.StartExercise();
         }
     }
 }

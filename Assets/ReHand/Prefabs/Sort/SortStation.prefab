@@ -1692,7 +1692,7 @@ MonoBehaviour:
   _repetitions: 10
   _repetitionTimeoutSeconds: 30
   _delayBetweenRepetitions: 1.5
-  _autoStart: 1
+  _autoStart: 0
   _autoStartDelay: 3
   _inputModeManager: {fileID: 0}
   _feedback: {fileID: 3139578566999960206}

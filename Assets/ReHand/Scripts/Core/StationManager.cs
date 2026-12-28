@@ -96,7 +96,8 @@ namespace ReHand.Core
         /// Takes the participant to a station and ends when they have arrived. Run it as a coroutine.
         /// A new call replaces one that is still running.
         /// </summary>
-        public IEnumerator GoTo(string stationId)
+        /// <param name="automatic">Leave out the marker, whatever the travel mode of the session is.</param>
+        public IEnumerator GoTo(string stationId, bool automatic = false)
         {
             Station to = _stations.Find(s => s.Id == stationId);
             if (to == null || _seatAligner == null)
@@ -116,10 +117,10 @@ namespace ReHand.Core
             }
 
             string from = Current != null ? Current.Id : "";
-            bool automatic = SessionContext.Config.travel == TravelMode.Automatic;
+            automatic |= SessionContext.Config.travel == TravelMode.Automatic;
             float startTime = Time.realtimeSinceStartup;
             int attempts = 0;
-            DataLogger.Instance?.LogEvent("teleport_start", item: to.Id, details: $"from={from} to={to.Id} travel={SessionContext.Config.travel}");
+            DataLogger.Instance?.LogEvent("teleport_start", item: to.Id, details: $"from={from} to={to.Id} travel={(automatic ? TravelMode.Automatic : TravelMode.Teleport)}");
 
             // Without a current station there is no room to show the marker in.
             if (!automatic && Current != null && _marker != null)

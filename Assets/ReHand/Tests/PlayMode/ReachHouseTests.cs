@@ -28,6 +28,7 @@ namespace ReHand.Tests
             // Without a headset the Meta SDK logs errors that have nothing to do with the exercise.
             LogAssert.ignoreFailingMessages = true;
             yield return SceneManager.LoadSceneAsync("house", LoadSceneMode.Single);
+            Object.FindAnyObjectByType<SessionManager>().StopSession();
             _exercise = Object.FindAnyObjectByType<ReachExercise>(FindObjectsInactive.Include);
             foreach (ExerciseBase other in Object.FindObjectsByType<ExerciseBase>(FindObjectsInactive.Include)) other.AutoStart = false;
             _hand = new FakeHand();
