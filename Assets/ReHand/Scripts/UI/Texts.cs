@@ -18,6 +18,10 @@ namespace ReHand.UI
 
         public static string GoToStation(string station) => $"Go to the {station}";
 
+        // Sorting
+        public const string SortTitle = "Sorting exercise";
+        public const string SortInstruction = "Put every object where it belongs.\nThe blue shapes show the places.";
+
         // Calibration
         public const string CalibrationTitle = "Your reach";
         public const string CalibrationCheckTitle = "All good?";
