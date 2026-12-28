@@ -167,6 +167,12 @@ namespace ReHand.Exercises
         /// <summary>Called once when the exercise starts, before the first repetition.</summary>
         protected virtual void OnExerciseStart() { }
 
+        /// <summary>
+        /// Something to wait for before each repetition starts, such as moving the participant. It isn't part of the
+        /// repetition's time. Null (the default) starts the repetition at once.
+        /// </summary>
+        protected virtual IEnumerator PrepareRepetition(int repIndex) => null;
+
         /// <summary>Set up repetition <paramref name="repIndex"/> (place the object, enable interaction…).</summary>
         protected abstract void OnRepetitionBegin(int repIndex);
 
@@ -259,6 +265,21 @@ namespace ReHand.Exercises
                 return;
             }
 
+            IEnumerator preparation = PrepareRepetition(RepIndex + 1);
+            if (preparation != null) _nextRepRoutine = StartCoroutine(BeginAfter(preparation));
+            else BeginRepetition();
+        }
+
+        private IEnumerator BeginAfter(IEnumerator preparation)
+        {
+            yield return preparation;
+            while (IsPaused) yield return null;
+            _nextRepRoutine = null;
+            BeginRepetition();
+        }
+
+        private void BeginRepetition()
+        {
             RepIndex++;
             RepetitionElapsed = 0f;
             _repPausedSeconds = 0d;
