@@ -22,6 +22,14 @@ namespace ReHand.UI
         public const string SortTitle = "Sorting exercise";
         public const string SortInstruction = "Put every object where it belongs.\nThe blue shapes show the places.";
 
+        // Grasping, above the object
+        public const string GraspDrink = "Take a sip,\nthen put the glass back";
+        public const string GraspSpoon = "Put the spoon\nin the pot";
+        public const string GraspApple = "Put the apple\nin the bowl";
+        public const string GraspTeaBox = "Put the tea box\non the tray";
+        public const string GraspToothpaste = "Put the toothpaste\nin the cup";
+        public const string GraspTap = "Turn the water on,\nthen off again";
+
         // Calibration
         public const string CalibrationTitle = "Your reach";
         public const string CalibrationCheckTitle = "All good?";

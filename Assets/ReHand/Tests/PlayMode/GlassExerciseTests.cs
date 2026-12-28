@@ -25,8 +25,9 @@ namespace ReHand.Tests
 
         private readonly List<GameObject> _objects = new List<GameObject>();
         private readonly List<RepetitionResult> _results = new List<RepetitionResult>();
-        private GraspDrinkExercise _exercise;
+        private GraspExercise _exercise;
         private GraspObject _glass;
+        private GraspScenario _scenario;
         private MouthZone _mouth;
         private FakeGrab _hand;
         private DataLogger _logger;
@@ -64,10 +65,14 @@ namespace ReHand.Tests
 
             var exercise = NewObject("Exercise");
             exercise.SetActive(false);
-            _exercise = exercise.AddComponent<GraspDrinkExercise>();
-            _exercise.SetSceneObjects(_glass, coaster, _mouth);
+            _scenario = exercise.AddComponent<GraspScenario>();
+            _scenario.SetTask("drink_water", "cylinder", GraspScenario.GoalType.DrinkThenPlace, "");
+            _scenario.SetObjects(_glass, coaster, coaster, null);
+            _scenario.SetDrinking(_mouth, null);
+            _exercise = exercise.AddComponent<GraspExercise>();
+            _exercise.SetScenarios(new[] { _scenario }, null);
             _exercise.AutoStart = false;
-            _exercise.Repetitions = 1;
+            _exercise.RepetitionsPerScenario = 1;
             _exercise.RepetitionTimeoutSeconds = 0f;
             _exercise.DelayBetweenRepetitions = 0f;
             _results.Clear();
@@ -110,7 +115,8 @@ namespace ReHand.Tests
             Assert.AreEqual(0, _exercise.MissCount);
             Assert.AreEqual(1, _results.Count);
             Assert.IsTrue(_results[0].Success);
-            Assert.AreEqual("grabs=1 drops=0", _results[0].Reason);
+            Assert.AreEqual("drink_water", _results[0].Item);
+            Assert.AreEqual("grip=cylinder drunk=True grabs=1 drops=0", _results[0].Reason);
             yield return WaitForGlassOnCoaster();
         }
 
@@ -132,7 +138,7 @@ namespace ReHand.Tests
             _hand.Grab();
             _hand.Release();
             Assert.AreEqual(1, _exercise.SuccessCount);
-            Assert.AreEqual("grabs=2 drops=1", _results[0].Reason);
+            Assert.AreEqual("grip=cylinder drunk=True grabs=2 drops=1", _results[0].Reason);
         }
 
         [UnityTest]
@@ -148,7 +154,7 @@ namespace ReHand.Tests
             _hand.Release();
             yield return WaitForGlassOnCoaster();
 
-            Assert.IsFalse(_exercise.HasDrunk);
+            Assert.IsFalse(_scenario.HasDrunk);
             AssertRepetitionStillActive();
         }
 
@@ -166,7 +172,7 @@ namespace ReHand.Tests
             Assert.AreEqual(1, _exercise.MissCount);
             Assert.AreEqual(1, _results.Count);
             Assert.IsFalse(_results[0].Success);
-            StringAssert.StartsWith("timeout", _results[0].Reason);
+            StringAssert.StartsWith("grip=cylinder timeout", _results[0].Reason);
             Assert.That(_results[0].Duration, Is.GreaterThanOrEqualTo(0.3f));
         }
 
@@ -231,7 +237,7 @@ namespace ReHand.Tests
             Assert.IsTrue(_glass.IsHeld);
             // Bring the rim, not the pivot, to the mouth.
             _hand.MoveTo(_mouth.Position - (_glass.UsePoint - _glass.transform.position));
-            yield return WaitUntil(() => _exercise.HasDrunk, 3f, "the sip");
+            yield return WaitUntil(() => _scenario.HasDrunk, 3f, "the sip");
         }
 
         private IEnumerator WaitForGlassOnCoaster() =>

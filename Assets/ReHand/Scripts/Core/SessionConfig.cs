@@ -74,7 +74,7 @@ namespace ReHand.Core
         /// <summary>Exercise ids, in the order they are done.</summary>
         public List<string> exercises = new List<string> { "reach", "sort", "grasp" };
         public int repetitions = 10;
-        public StepOrder stepOrder = StepOrder.Fixed;
+        public StepOrder stepOrder = StepOrder.Shuffled;
         public TravelMode travel = TravelMode.Teleport;
 
         public static string FilePath => Path.Combine(Application.persistentDataPath, "session_config.json");

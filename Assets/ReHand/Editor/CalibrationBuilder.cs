@@ -10,14 +10,12 @@ using UnityEngine;
 namespace ReHand.EditorTools
 {
     /// <summary>
-    /// Creates the calibration prefab, puts it into the open house scene and tells the drinking exercise
-    /// where to place its coaster. Safe to run again. Save the scene afterwards.
+    /// Creates the calibration prefab and puts it into the open house scene. Safe to run again. Save the scene afterwards.
     /// </summary>
     public static class CalibrationBuilder
     {
         private const string PrefabFolder = "Assets/ReHand/Prefabs/Calibration";
         private const string PanelPrefab = "Assets/ReHand/Prefabs/UI/VrPanel.prefab";
-        private const string DiningTable = "SM_LPI_Table_Dining_01.001";
         private const string Vase = "SM_LPI_Decor_Vase_01.001";
         // The vase stood straight ahead, where the glass goes for someone with a long reach. It moves to the side.
         private static readonly Vector2 OldVaseXZ = new Vector2(-0.85f, 5.70f);
@@ -27,12 +25,9 @@ namespace ReHand.EditorTools
         public static void Build()
         {
             var panelPrefab = AssetDatabase.LoadAssetAtPath<VrPanel>(PanelPrefab);
-            GameObject table = GameObject.Find(DiningTable);
-            var exercise = Object.FindAnyObjectByType<GraspDrinkExercise>(FindObjectsInactive.Include);
-            Station dining = Object.FindObjectsByType<Station>(FindObjectsInactive.Include).FirstOrDefault(s => s.Id == "dining_table");
-            if (panelPrefab == null || table == null || exercise == null || dining == null)
+            if (panelPrefab == null)
             {
-                Debug.LogError("[ReHand] Open house.unity and run 'Build UI Prefabs' and 'Build Stations' first.");
+                Debug.LogError("[ReHand] Run 'Build UI Prefabs' first.");
                 return;
             }
             if (!AssetDatabase.IsValidFolder(PrefabFolder)) AssetDatabase.CreateFolder("Assets/ReHand/Prefabs", "Calibration");
@@ -43,9 +38,6 @@ namespace ReHand.EditorTools
             if (Object.FindAnyObjectByType<CalibrationManager>(FindObjectsInactive.Include) == null)
                 PrefabUtility.InstantiatePrefab(prefab.gameObject);
 
-            exercise.SetReachPlacement(dining.Seat, table.GetComponentInChildren<Renderer>());
-            EditorUtility.SetDirty(exercise);
-
             GameObject vase = GameObject.Find(Vase);
             Vector3 position = vase != null ? vase.transform.position : Vector3.zero;
             // Only from its old place, so that moving it by hand is not undone.
@@ -54,7 +46,7 @@ namespace ReHand.EditorTools
                 vase.transform.position = new Vector3(NewVaseXZ.x, position.y, NewVaseXZ.y);
                 PrefabUtility.RecordPrefabInstancePropertyModifications(vase.transform);
             }
-            EditorSceneManager.MarkSceneDirty(exercise.gameObject.scene);
+            EditorSceneManager.MarkSceneDirty(EditorSceneManager.GetActiveScene());
             Debug.Log("[ReHand] Calibration built. Save the scene to keep it.");
         }
 

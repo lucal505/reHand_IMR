@@ -13,6 +13,14 @@ namespace ReHand.Tests
 
         public FakeGrab(Grabbable grabbable) => _grabbable = grabbable;
 
+        /// <summary>Grabs it at a point away from the pivot, such as the end of a lever.</summary>
+        public void GrabAt(Vector3 point)
+        {
+            _hand = new Pose(point, _grabbable.transform.rotation);
+            Send(PointerEventType.Hover);
+            Send(PointerEventType.Select);
+        }
+
         /// <summary>Grabs the object at its pivot, so moving the hand moves the pivot to the same point.</summary>
         public void Grab()
         {

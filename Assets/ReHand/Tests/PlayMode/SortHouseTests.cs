@@ -78,10 +78,11 @@ namespace ReHand.Tests
             while (_exercise.IsRunning)
             {
                 if (Time.realtimeSinceStartup > deadline) Assert.Fail($"Stuck at repetition {_exercise.RepIndex}.");
-                // Two frames, so that new objects have started.
-                yield return null;
                 yield return null;
                 if (!_exercise.IsRepetitionActive) continue;
+                // Two more frames, so that new objects have started.
+                yield return null;
+                yield return null;
 
                 SortItem item = _exercise.Waiting[0];
                 arrangements.Add(string.Join(" ", _exercise.Destinations.Select(d => d.transform.position.ToString("F2"))));

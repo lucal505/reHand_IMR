@@ -61,6 +61,34 @@ namespace ReHand.EditorTools
             return renderer;
         }
 
+        /// <summary>A primitive that casts shadows like the furniture around it.</summary>
+        public static Transform LitPrimitive(Transform parent, string name, PrimitiveType type, Material material)
+        {
+            Renderer renderer = Primitive(parent, name, type, material);
+            renderer.shadowCastingMode = ShadowCastingMode.On;
+            renderer.receiveShadows = true;
+            return renderer.transform;
+        }
+
+        public static Material LitMaterial(string name, Color color, float metallic, float smoothness)
+        {
+            Material material = OpaqueMaterial(name, color);
+            var lit = Shader.Find("Universal Render Pipeline/Lit");
+            if (material.shader == lit) return material;
+            material.shader = lit;
+            material.SetFloat("_Metallic", metallic);
+            material.SetFloat("_Smoothness", smoothness);
+            EditorUtility.SetDirty(material);
+            return material;
+        }
+
+        public static void Set(Object target, string property, Action<SerializedProperty> set)
+        {
+            var serialized = new SerializedObject(target);
+            set(serialized.FindProperty(property));
+            serialized.ApplyModifiedPropertiesWithoutUndo();
+        }
+
         public static TMP_Text Text(Transform parent, string name, float meters, TextAlignmentOptions alignment, FontStyles style)
         {
             Transform child = parent.Find(name);

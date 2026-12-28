@@ -25,12 +25,12 @@ namespace ReHand.EditorTools
         [MenuItem(Menu + "Sort exercise (kitchen)", priority = 2)]
         private static void PlaySort() => Play("sort");
 
-        [MenuItem(Menu + "Grasp exercise (dining table)", priority = 3)]
+        [MenuItem(Menu + "Grasp exercise (dining table and bathroom)", priority = 3)]
         private static void PlayGrasp() => Play("grasp");
 
         [MenuItem(Menu + "Reach exercise (hallway)", true)]
         [MenuItem(Menu + "Sort exercise (kitchen)", true)]
-        [MenuItem(Menu + "Grasp exercise (dining table)", true)]
+        [MenuItem(Menu + "Grasp exercise (dining table and bathroom)", true)]
         private static bool CanPlay() => !EditorApplication.isPlayingOrWillChangePlaymode;
 
         private static void Play(string exerciseId)

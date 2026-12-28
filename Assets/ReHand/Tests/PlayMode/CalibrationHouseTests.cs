@@ -20,7 +20,7 @@ namespace ReHand.Tests
     {
         private TrackedEffectors _effectors;
         private CalibrationManager _calibration;
-        private GraspDrinkExercise _exercise;
+        private GraspExercise _exercise;
         private FakeHand _left;
         private FakeHand _right;
 
@@ -32,7 +32,7 @@ namespace ReHand.Tests
             yield return SceneManager.LoadSceneAsync("house", LoadSceneMode.Single);
             _effectors = Object.FindAnyObjectByType<TrackedEffectors>();
             _calibration = Object.FindAnyObjectByType<CalibrationManager>();
-            _exercise = Object.FindAnyObjectByType<GraspDrinkExercise>();
+            _exercise = Object.FindAnyObjectByType<GraspExercise>();
             _exercise.AutoStart = false;
             _left = new FakeHand();
             _right = new FakeHand();
@@ -117,7 +117,7 @@ namespace ReHand.Tests
             foreach (float reach in new[] { ReachHold.ShortestReach, 0.60f, ReachHold.LongestReach })
             {
                 SessionContext.SetCalibration(new CalibrationResult { armReach = reach, headHeight = 1.2f, shoulderHeight = 0.95f });
-                _exercise.StartExercise();
+                _exercise.StartScenario("drink_water", 1);
 
                 // The dining seat faces -X.
                 float distance = seat.x - coaster.position.x;

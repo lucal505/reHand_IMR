@@ -121,6 +121,7 @@ namespace ReHand.Exercises
             SuccessCount = 0;
             MissCount = 0;
             SessionContext.SetExercise(_exerciseId);
+            OnExercisePlan();
             Logger?.LogEvent("exercise_start", details: $"repetitions={_repetitions}");
             OnExerciseStart();
             OnExerciseStarted.Invoke();
@@ -163,6 +164,9 @@ namespace ReHand.Exercises
         }
 
         // ---------------------------------------------------------------- for subclasses
+
+        /// <summary>Called before the start is logged. An exercise that decides its number of repetitions itself sets it here.</summary>
+        protected virtual void OnExercisePlan() { }
 
         /// <summary>Called once when the exercise starts, before the first repetition.</summary>
         protected virtual void OnExerciseStart() { }

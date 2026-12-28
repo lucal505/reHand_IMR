@@ -43,7 +43,12 @@ namespace ReHand.Exercises
         {
             _grabbable = GetComponent<Grabbable>();
             _rigidbody = GetComponent<Rigidbody>();
-            // HandGrabInteractable / GrabInteractable / DistanceGrabInteractable… created by the grab wizard.
+            FindInteractables();
+        }
+
+        private void FindInteractables()
+        {
+            // HandGrabInteractable, GrabInteractable, DistanceGrabInteractable and the like.
             var found = new System.Collections.Generic.List<MonoBehaviour>();
             foreach (var mb in GetComponentsInChildren<MonoBehaviour>(true))
                 if (mb is IInteractable) found.Add(mb);
@@ -73,6 +78,7 @@ namespace ReHand.Exercises
         {
             _disablePending = !canGrab && _inPointerEvent;
             if (_disablePending) return;
+            if (_interactables == null) FindInteractables(); // switched off since the start, so Awake did not run yet
             foreach (var mb in _interactables) if (mb != null) mb.enabled = canGrab;
         }
 

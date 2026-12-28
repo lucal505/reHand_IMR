@@ -13,7 +13,12 @@ namespace ReHand.EditorTools
         /// Adds the missing grab components to <paramref name="go"/> and wires them. Safe to call again on the same object.
         /// The object needs a collider, on itself or a child; without one it cannot be grabbed.
         /// </summary>
-        public static GraspObject Make(GameObject go)
+        public static GraspObject Make(GameObject go) => Make<GrabFreeTransformer>(go);
+
+        /// <summary>The same for something that only turns around its own vertical axis. TurnHandle sets the limits.</summary>
+        public static GraspObject MakeTurning(GameObject go) => Make<OneGrabRotateTransformer>(go);
+
+        private static GraspObject Make<T>(GameObject go) where T : Component, ITransformer
         {
             if (go.GetComponentInChildren<Collider>(true) == null)
                 Debug.LogWarning($"[ReHand] GrabbableFactory: '{go.name}' has no collider, so it can't be grabbed.", go);
@@ -23,14 +28,16 @@ namespace ReHand.EditorTools
             body.isKinematic = true;
             body.useGravity = false;
 
-            var transformer = GetOrAdd<GrabFreeTransformer>(go);
+            var transformer = GetOrAdd<T>(go);
 
             var grabbable = GetOrAdd<Grabbable>(go);
             grabbable.InjectOptionalOneGrabTransformer(transformer);
-            grabbable.InjectOptionalTwoGrabTransformer(transformer);
+            grabbable.InjectOptionalTwoGrabTransformer(transformer is OneGrabRotateTransformer ? null : transformer);
             grabbable.InjectOptionalRigidbody(body);
             grabbable.InjectOptionalKinematicWhileSelected(true);
             grabbable.InjectOptionalThrowWhenUnselected(false);
+            // A second hand would restart the turning.
+            if (transformer is OneGrabRotateTransformer) grabbable.MaxGrabPoints = 1;
 
             var handGrab = GetOrAdd<HandGrabInteractable>(go);
             handGrab.InjectRigidbody(body);
@@ -51,7 +58,7 @@ namespace ReHand.EditorTools
             return grasp;
         }
 
-        private static T GetOrAdd<T>(GameObject go) where T : Component =>
-            go.TryGetComponent(out T existing) ? existing : go.AddComponent<T>();
+        private static C GetOrAdd<C>(GameObject go) where C : Component =>
+            go.TryGetComponent(out C existing) ? existing : go.AddComponent<C>();
     }
 }

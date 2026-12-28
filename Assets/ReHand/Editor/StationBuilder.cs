@@ -20,6 +20,8 @@ namespace ReHand.EditorTools
         private const string PrefabFolder = "Assets/ReHand/Prefabs/Stations";
         private const string KitchenIsland = "SM_LPI_Kitchen_Island_01.001";
         private const float KitchenSeatGap = 0.3f;
+        // As close to the washbasin as the knees allow, so that everything on it is within reach.
+        private static readonly Vector3 BathroomSeat = new Vector3(-6.10f, 0f, -0.87f);
 
         private const float MarkerWidth = 0.5f;
         private const float MarkerThickness = 0.01f;
@@ -51,12 +53,12 @@ namespace ReHand.EditorTools
             Transform root = stationsRoot.transform;
             Station dining = PlaceStation(station, root, "DiningTable", "dining_table", Texts.DiningTable, new Vector3(-0.12f, 0f, 5.70f), 270f);
             PlaceStation(station, root, "Hallway", "hallway", Texts.Hallway, Vector3.zero, 90f);
-            PlaceStation(station, root, "Bathroom", "bathroom", Texts.Bathroom, new Vector3(-6.10f, 0f, -0.65f), 180f);
+            PlaceStation(station, root, "Bathroom", "bathroom", Texts.Bathroom, BathroomSeat, 180f);
 
             Bounds bounds = island.GetComponentInChildren<Renderer>().bounds;
             PlaceStation(station, root, "Kitchen", "kitchen", Texts.Kitchen, new Vector3(bounds.max.x + KitchenSeatGap, 0f, bounds.center.z), 270f);
 
-            MoveDrinkExercise(dining);
+            MoveGraspExercise(dining);
             if (Object.FindAnyObjectByType<StationManager>(FindObjectsInactive.Include) == null)
                 PrefabUtility.InstantiatePrefab(manager.gameObject, root);
 
@@ -140,15 +142,15 @@ namespace ReHand.EditorTools
             return station;
         }
 
-        private static void MoveDrinkExercise(Station dining)
+        private static void MoveGraspExercise(Station dining)
         {
             Transform content = dining.Content.transform;
-            var exercise = Object.FindAnyObjectByType<GraspDrinkExercise>(FindObjectsInactive.Include);
+            var exercise = Object.FindAnyObjectByType<GraspExercise>(FindObjectsInactive.Include);
             GraspObject glass = Object.FindObjectsByType<GraspObject>(FindObjectsInactive.Include).FirstOrDefault(g => g.name == "Glass_Water");
             PlacementSpot coaster = Object.FindObjectsByType<PlacementSpot>(FindObjectsInactive.Include).FirstOrDefault(p => p.name == "Coaster_DiningTable");
             foreach (Component c in new Component[] { exercise, glass, coaster })
             {
-                if (c == null) Debug.LogWarning("[ReHand] The glass, its coaster or GraspDrink is missing in the scene.");
+                if (c == null) Debug.LogWarning("[ReHand] The glass, its coaster or the grasp exercise is missing in the scene.");
                 else if (c.transform.parent != content) c.transform.SetParent(content, true);
             }
         }

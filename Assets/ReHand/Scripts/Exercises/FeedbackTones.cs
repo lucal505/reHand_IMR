@@ -37,6 +37,30 @@ namespace ReHand.Exercises
             return Make("rehand_sip", data);
         }
 
+        /// <summary>Soft running water. Loops without a click.</summary>
+        public static AudioClip Water()
+        {
+            int n = SampleRate * 2, blend = SampleRate / 5;
+            var noise = new float[n + blend];
+            var rng = new System.Random(11);
+            float fast = 0f, slow = 0f;
+            for (int i = 0; i < noise.Length; i++)
+            {
+                float white = (float)(rng.NextDouble() * 2.0 - 1.0);
+                fast += 0.25f * (white - fast);
+                slow += 0.02f * (white - slow);
+                noise[i] = (fast - slow) * 0.35f;
+            }
+            // The end fades into the part before the start.
+            var data = new float[n];
+            for (int i = 0; i < n; i++)
+            {
+                float k = Mathf.Clamp01((i - (n - blend)) / (float)blend);
+                data[i] = noise[i + blend] * (1f - k) + (k > 0f ? noise[i - (n - blend)] * k : 0f);
+            }
+            return Make("rehand_water", data);
+        }
+
         private static AudioClip Notes(string name, float[] freqs, float noteSeconds, float volume)
         {
             int per = (int)(SampleRate * noteSeconds);

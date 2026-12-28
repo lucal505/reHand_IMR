@@ -7,6 +7,7 @@ using TMPro;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
+using static ReHand.EditorTools.PrefabParts;
 using Object = UnityEngine.Object;
 
 namespace ReHand.EditorTools
@@ -132,7 +133,7 @@ namespace ReHand.EditorTools
             return item;
         }
 
-        private static Transform Spoon(Transform parent)
+        internal static Transform Spoon(Transform parent)
         {
             Transform item = PrefabParts.Child(parent, "Spoon");
             // In the pot the bowl lies flat on top of its handle.
@@ -204,9 +205,9 @@ namespace ReHand.EditorTools
 
         // ---------------------------------------------------------------- destinations
 
-        private const float PlateMiddle = 0.115f, TrayHeight = 0.008f, PotMiddle = 0.150f;
+        internal const float PlateMiddle = 0.115f, TrayHeight = 0.008f, PotMiddle = 0.150f;
         // Cutlery with the handle down.
-        private static readonly Quaternion Upright = Quaternion.Euler(-90f, 0f, 0f);
+        internal static readonly Quaternion Upright = Quaternion.Euler(-90f, 0f, 0f);
 
         private static SortDestination PlateRack(Transform parent)
         {
@@ -231,13 +232,18 @@ namespace ReHand.EditorTools
         private static SortDestination CutleryPot(Transform parent)
         {
             Transform pot = PrefabParts.Child(parent, "CutleryPot");
+            PotModel(pot);
+            return MakeDestination(pot, SortCategory.Cutlery, "cutlery_pot", PotMiddle, 0.15f, 0.001f, 0.085f);
+        }
+
+        internal static void PotModel(Transform pot)
+        {
             // Only the pot: the utensils in the model would hide the blue cutlery.
             Mesh[] parts = MeshParts.Split(WareMesh("CutleryPot", out Material[] materials), 2,
                 b => Near(b, -0.001f, 0.073f, 0.006f) || Near(b, -0.001f, 0.145f, 0.006f) ? 1 : 0, out Bounds[] bounds);
             if (parts[1] == null) throw new InvalidOperationException("The cutlery pot has no pot.");
             Vector3 middle = bounds[1].center;
             Part(pot, "Pot", parts[1], "SortPot", materials, middle, Vector3.forward, new Vector3(0f, middle.y, 0f));
-            return MakeDestination(pot, SortCategory.Cutlery, "cutlery_pot", PotMiddle, 0.15f, 0.001f, 0.085f);
         }
 
         private static SortDestination MakeDestination(Transform root, SortCategory category, string spotId,
@@ -350,32 +356,5 @@ namespace ReHand.EditorTools
             box.localScale = size;
         }
 
-        /// <summary>A primitive that casts shadows like the furniture around it.</summary>
-        private static Transform LitPrimitive(Transform parent, string name, PrimitiveType type, Material material)
-        {
-            Renderer renderer = PrefabParts.Primitive(parent, name, type, material);
-            renderer.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.On;
-            renderer.receiveShadows = true;
-            return renderer.transform;
-        }
-
-        private static Material LitMaterial(string name, Color color, float metallic, float smoothness)
-        {
-            Material material = PrefabParts.OpaqueMaterial(name, color);
-            var lit = Shader.Find("Universal Render Pipeline/Lit");
-            if (material.shader == lit) return material;
-            material.shader = lit;
-            material.SetFloat("_Metallic", metallic);
-            material.SetFloat("_Smoothness", smoothness);
-            EditorUtility.SetDirty(material);
-            return material;
-        }
-
-        private static void Set(Object target, string property, Action<SerializedProperty> set)
-        {
-            var serialized = new SerializedObject(target);
-            set(serialized.FindProperty(property));
-            serialized.ApplyModifiedPropertiesWithoutUndo();
-        }
     }
 }
